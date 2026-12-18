@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SANSMARK 調色工具</title>
+<style>
+:root{--bg:#EDE7DC;--ink:#1C1B19;--mute:#6B665D;--line:#D6CFC2;--card:#F6F2EA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;font-weight:300}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+h1{font-weight:400;letter-spacing:.2em;font-size:20px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 22px}
+h2{font-size:12px;letter-spacing:.2em;color:var(--mute);font-weight:400;margin:22px 0 10px}
+.drop{border:1px dashed var(--mute);background:var(--card);padding:26px 16px;text-align:center;cursor:pointer;font-size:14px}
+.drop.on{background:#fff}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px;background:var(--card);border:1px solid var(--line);padding:16px}
+.ctrls label{font-size:13px;display:block}
+.ctrls input[type=range]{width:100%;accent-color:var(--ink)}
+.ctrls .v{float:right;color:var(--mute)}
+.tog{display:flex;gap:8px;align-items:center;font-size:13px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+button{font:inherit;font-size:14px;letter-spacing:.1em;padding:11px 20px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+button.sec{background:transparent;color:var(--ink)}
+button:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);position:relative}
+.card .wrap{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.card canvas{width:100%;display:block}
+.card .tag{position:absolute;left:8px;top:8px;background:rgba(28,27,25,.7);color:#fff;font-size:11px;padding:3px 7px;letter-spacing:.1em}
+.card .meta{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-size:12px;color:var(--mute);gap:8px}
+.card .meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .meta button{padding:5px 10px;font-size:12px}
+.card .x{position:absolute;right:6px;top:6px;width:26px;height:26px;padding:0;border-radius:50%;background:rgba(28,27,25,.7);border:none;font-size:13px;z-index:2}
+.note{font-size:12px;color:var(--mute);line-height:1.8}
+</style>
+</head>
+<body>
+<main>
+<h1>SANSMARK 調色</h1>
+<p class="sub">實拍照一鍵套上品牌色調（暖、低對比、柔）。純調色、不經過 AI、照片不會上傳到任何地方。</p>
+
+<div class="drop" id="drop">點這裡選照片，或把照片拖進來（可一次多張）<input type="file" id="file" accept="image/*" multiple hidden></div>
+
+<h2>調整（所有照片同一組參數）</h2>
+<div class="ctrls">
+  <label>色調強度 <span class="v" id="v_str"></span><input type="range" id="str" min="0" max="100" value="80"></label>
+  <label>暖度 <span class="v" id="v_warm"></span><input type="range" id="warm" min="-10" max="10" value="0"></label>
+  <label>亮度 <span class="v" id="v_exp"></span><input type="range" id="exp" min="-10" max="10" value="0"></label>
+  <label>顆粒 <span class="v" id="v_grain"></span><input type="range" id="grain" min="0" max="10" value="3"></label>
+  <div class="tog"><input type="checkbox" id="awb"><label for="awb">校正偏色（室內黃光、日光燈偏藍時才開）</label></div>
+  <div class="tog"><input type="checkbox" id="big"><label for="big">輸出原始解析度（預設長邊 2400px，IG 夠用）</label></div>
+</div>
+
+<div class="btns">
+  <button id="dlAll" disabled>全部下載</button>
+  <button class="sec" id="reset">參數重設</button>
+  <button class="sec" id="clear">清空照片</button>
+</div>
+<p class="note">按住照片可以看原圖，放開回到調色後。參數改了會即時套用到所有照片。</p>
+
+<div class="grid" id="grid"></div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const DEF={str:80,warm:0,exp:0,grain:3};
+let items=[];
+
+// ---- brand look ----
+// tone: lower contrast, lifted blacks, soft highlights; chroma down; warm highlights; fine grain
+function buildLUT(p){
+  const lut=new Float32Array(256), k=p.str/100;
+  const contrast=0.12*k, black=0.025*k, white=1-0.03*k, gain=Math.pow(2,p.exp/20);
+  for(let i=0;i<256;i++){
+    let x=Math.min(1,(i/255)*gain);
+    let y=0.5+(x-0.5)*(1-contrast);
+    // gentle shoulder
+    y=y<0.75?y:0.75+(y-0.75)*(1-0.35*k);
+    y=black+y*(white-black);
+    lut[i]=Math.max(0,Math.min(1,y));
+  }
+  return lut;
+}
+function grade(src,dst,w,h,p){
+  const s=src.data,d=dst.data,k=p.str/100,lut=buildLUT(p);
+  // auto white balance on mid-tones (partial gray world)
+  let gr=1,gg=1,gb=1;
+  if(p.awb){
+    let R=0,G=0,B=0,n=0;
+    for(let i=0;i<s.length;i+=16){const r=s[i],g=s[i+1],b=s[i+2],m=(r+g+b)/3;if(m>40&&m<220){R+=r;G+=g;B+=b;n++}}
+    if(n>100){const M=(R+G+B)/3;gr=1+((M/R)-1)*.5;gg=1+((M/G)-1)*.5;gb=1+((M/B)-1)*.5}
+  }
+  const warm=(0.05*k)+(p.warm*0.006), sat=1-0.12*k, gs=p.grain*0.006;
+  for(let i=0;i<s.length;i+=4){
+    let r=Math.min(255,s[i]*gr),g=Math.min(255,s[i+1]*gg),b=Math.min(255,s[i+2]*gb);
+    r=lut[r|0];g=lut[g|0];b=lut[b|0];
+    const Y=0.2126*r+0.7152*g+0.0722*b;
+    r=Y+(r-Y)*sat;g=Y+(g-Y)*sat;b=Y+(b-Y)*sat;
+    const wt=warm*(0.35+0.65*Y);           // warmer in highlights, keep blacks neutral
+    r*=1+wt;g*=1+wt*0.35;b*=1-wt*1.1;
+    if(gs){const n=(Math.random()+Math.random()-1)*gs;r+=n;g+=n;b+=n}
+    d[i]=r*255;d[i+1]=g*255;d[i+2]=b*255;d[i+3]=255;
+  }
+}
+
+function params(){return{str:+$('#str').value,warm:+$('#warm').value,exp:+$('#exp').value,grain:+$('#grain').value,awb:$('#awb').checked}}
+function labels(){
+  $('#v_str').textContent=$('#str').value+'%';
+  const f=v=>(v>0?'+':'')+v;
+  $('#v_warm').textContent=f(+$('#warm').value);$('#v_exp').textContent=f(+$('#exp').value);$('#v_grain').textContent=$('#grain').value;
+}
+function save(){try{localStorage.setItem('sm_grade',JSON.stringify(params()))}catch(e){}}
+function load(){try{const p=JSON.parse(localStorage.getItem('sm_grade')||'null');if(p){['str','warm','exp','grain'].forEach(k=>{if(p[k]!=null)$('#'+k).value=p[k]});$('#awb').checked=!!p.awb}}catch(e){}}
+
+function renderItem(it){
+  const p=params(), c=it.cv, ctx=c.getContext('2d');
+  const out=ctx.createImageData(it.w,it.h); grade(it.orig,out,it.w,it.h,p); ctx.putImageData(out,0,0); it.graded=out;
+}
+let t=null;
+function renderAll(){labels();save();clearTimeout(t);t=setTimeout(()=>items.forEach(renderItem),60)}
+
+function addFile(f){
+  const img=new Image(), url=URL.createObjectURL(f);
+  img.onload=()=>{
+    const max=$('#big').checked?99999:2400, s=Math.min(1,max/Math.max(img.width,img.height));
+    const w=Math.round(img.width*s),h=Math.round(img.height*s);
+    const c=document.createElement('canvas');c.width=w;c.height=h;
+    const ctx=c.getContext('2d');ctx.drawImage(img,0,0,w,h);
+    const orig=ctx.getImageData(0,0,w,h);
+    const name=f.name.replace(/\.[^.]+$/,'')+'_SANSMARK.jpg';
+    const el=document.createElement('div');el.className='card';
+    el.innerHTML='<div class="wrap"><span class="tag">調色後</span></div><div class="meta"><span></span><button class="sec">下載</button></div>';
+    el.querySelector('.wrap').prepend(c);el.querySelector('.meta span').textContent=name;
+    const x=document.createElement('button');x.className='x';x.textContent='✕';x.title='移除';el.append(x);
+    const it={cv:c,w,h,orig,name,el};
+    const wrap=el.querySelector('.wrap'),tag=el.querySelector('.tag');
+    const show=o=>{ctx.putImageData(o?it.orig:it.graded,0,0);tag.textContent=o?'原圖':'調色後'};
+    wrap.addEventListener('pointerdown',e=>{e.preventDefault();show(true)});
+    ['pointerup','pointerleave','pointercancel'].forEach(ev=>wrap.addEventListener(ev,()=>it.graded&&show(false)));
+    wrap.addEventListener('contextmenu',e=>e.preventDefault());
+    el.querySelector('.meta button').onclick=()=>dl(it);
+    x.onclick=()=>{items=items.filter(i=>i!==it);el.remove();upd()};
+    $('#grid').append(el);items.push(it);renderItem(it);upd();URL.revokeObjectURL(url);
+  };
+  img.src=url;
+}
+function upd(){$('#dlAll').disabled=!items.length;$('#dlAll').textContent=items.length?`全部下載（${items.length}）`:'全部下載'}
+function dl(it){
+  it.cv.getContext('2d').putImageData(it.graded,0,0);
+  it.cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=it.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/jpeg',0.92);
+}
+
+$('#drop').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{[...e.target.files].forEach(addFile);e.target.value=''};
+['dragover','dragenter'].forEach(ev=>$('#drop').addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.add('on')}));
+['dragleave','drop'].forEach(ev=>$('#drop').addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.remove('on')}));
+$('#drop').addEventListener('drop',e=>[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')).forEach(addFile));
+['str','warm','exp','grain'].forEach(k=>$('#'+k).addEventListener('input',renderAll));
+$('#awb').onchange=renderAll;
+$('#big').onchange=()=>{save()};
+$('#reset').onclick=()=>{Object.entries(DEF).forEach(([k,v])=>$('#'+k).value=v);$('#awb').checked=false;renderAll()};
+$('#clear').onclick=()=>{items=[];$('#grid').innerHTML='';upd()};
+$('#dlAll').onclick=async()=>{for(const it of items){dl(it);await new Promise(r=>setTimeout(r,350))}};
+load();labels();
+</script>
+</body>
+</html>

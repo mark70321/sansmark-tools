@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SANSMARK 模特產線</title>
+<style>
+:root{--oat:#EDE7DC;--ink:#1C1B19;--mid:#4A463F;--line:#D9D0C0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--oat);color:var(--ink);font:15px/1.6 "Noto Sans TC",system-ui,sans-serif}
+header{background:var(--ink);color:var(--oat);padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:17px;letter-spacing:.38em;font-weight:400}
+header small{color:var(--line);letter-spacing:.05em}
+.key{display:flex;gap:8px;align-items:center}
+.key input{width:280px}
+main{display:grid;grid-template-columns:420px 1fr;gap:0;min-height:calc(100vh - 64px)}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+aside{padding:22px 24px;border-right:1px solid var(--line);overflow:auto}
+section.out{padding:22px 24px}
+h2{font-size:12px;letter-spacing:.2em;color:var(--mid);font-weight:500;margin:22px 0 8px;text-transform:uppercase}
+h2:first-child{margin-top:0}
+input,select,textarea,button{font:inherit;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:0;padding:7px 10px}
+textarea{width:100%;min-height:62px;resize:vertical}
+button{cursor:pointer;background:var(--ink);color:var(--oat);border-color:var(--ink);padding:9px 16px;letter-spacing:.06em}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--mid)}
+button:disabled{opacity:.4;cursor:default}
+.seg{display:flex;border:1px solid var(--mid)}
+.seg label{flex:1;text-align:center;padding:7px 0;cursor:pointer;user-select:none}
+.seg input{display:none}
+.seg label:has(input:checked){background:var(--ink);color:var(--oat)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:10px}
+.row>*{min-width:0}
+.row select,.row input{width:100%;box-sizing:border-box}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:14px;cursor:pointer}
+.checks input{margin-top:5px}
+.refs{display:flex;gap:6px;flex-wrap:wrap}
+.refs figure{margin:0;width:62px}
+.refs img{width:62px;height:78px;object-fit:cover;display:block;border:1px solid var(--line)}
+.refs figcaption{font-size:11px;color:var(--mid);line-height:1.3;margin-top:2px}
+.bags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bags img{width:62px;height:62px;object-fit:cover;border:1px solid var(--line);display:block}
+.bagfig{margin:0;position:relative}
+.bagx,.bagup{position:absolute;padding:0;border:0;background:rgba(28,27,25,.75);color:#fff;font-size:11px;line-height:18px;height:18px}
+.bagx{top:2px;right:2px;width:18px;border-radius:50%}
+.bagup{bottom:2px;right:2px;padding:0 4px}
+.bagtag{position:absolute;bottom:2px;left:2px;background:var(--oat);color:var(--ink);font-size:10px;padding:0 3px}
+.summary{background:#fff;border:1px solid var(--line);padding:12px 14px;margin-top:18px;font-size:14px}
+.summary b{font-weight:600}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line)}
+.card .img{aspect-ratio:4/5;background:#f6f2ea;display:flex;align-items:center;justify-content:center;color:var(--mid);font-size:13px;text-align:center;padding:10px}
+.card img{width:100%;display:block;cursor:zoom-in}
+.card .meta{padding:8px 10px;font-size:12px;color:var(--mid);display:flex;justify-content:space-between;gap:6px;align-items:center}
+.card .meta button{padding:4px 10px;font-size:12px}
+.card{position:relative}
+.del{position:absolute;top:6px;right:6px;width:28px;height:28px;padding:0;border-radius:50%;background:rgba(28,27,25,.7);border:0;color:#fff;font-size:15px;line-height:28px;text-align:center}
+.del:hover{background:#8a2b1d}
+.err{color:#8a2b1d;font-size:12px}
+.status{font-size:13px;color:var(--mid);margin-bottom:12px;min-height:20px}
+details{margin-top:10px}
+details pre{white-space:pre-wrap;font-size:12px;background:#fff;border:1px solid var(--line);padding:10px;max-height:260px;overflow:auto}
+.lb{position:fixed;inset:0;background:rgba(28,27,25,.92);display:none;align-items:center;justify-content:center;z-index:9}
+.lb img{max-width:94vw;max-height:94vh}
+.note{font-size:12px;color:var(--mid)}
+.spin{width:22px;height:22px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:s 1s linear infinite;margin:0 auto 8px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>SANSMARK</h1><small>模特生成產線</small></div>
+  <div class="key">
+    <input id="key" type="password" placeholder="貼上 Gemini API 金鑰" autocomplete="off">
+    <button class="ghost" id="saveKey" style="color:var(--oat);border-color:var(--line)">記住</button>
+  </div>
+</header>
+<main>
+<aside>
+  <h2>模特</h2>
+  <div class="row">
+    <div class="seg" id="who">
+      <label><input type="radio" name="who" value="m" checked>男模</label>
+      <label><input type="radio" name="who" value="f">女模</label>
+      <label><input type="radio" name="who" value="c">情侶同框</label>
+      <label><input type="radio" name="who" value="p">商品靜物</label>
+    </div>
+    <div class="seg" id="mode">
+      <label><input type="radio" name="mode" value="daily" checked>日常</label>
+      <label><input type="radio" name="mode" value="edit">形象</label>
+    </div>
+    <label style="font-size:13px;margin-left:8px"><input type="checkbox" id="real" checked> 去 AI 感</label>
+  </div>
+  <div class="refs" id="refs"></div>
+
+  <div id="coupleBox" style="display:none;margin-top:12px">
+    <div class="note">情侶參考圖（放一張你最滿意的同框照，兩人的臉和包都會以它為準；會自動存起來）</div>
+    <input type="file" id="coupleFile" accept="image/*" style="margin-top:6px">
+    <div class="bags" id="coupleShow"></div>
+  </div>
+  <h2 id="hBag">包的實拍照（最多 5 張：全身＋細節特寫，不放就不背包）</h2>
+  <input type="file" id="bagFile" accept="image/*" multiple>
+  <div class="bags" id="bags"></div>
+  <label class="note" style="display:block;margin-top:10px">包款細節（英文，會自動存起來，下次打開還在）<br>
+  <textarea id="bagDetail" placeholder="例如：Black pebbled leather... 留空就只靠照片"></textarea></label>
+  <label class="note" style="display:block;margin-top:8px">包的尺寸（公分：寬×高×厚，會自動存起來，用來鎖住包和人的比例）<br>
+  <input id="bagSize" style="width:100%" placeholder="例如 36x17x13"></label>
+
+  <h2 id="hOut">穿搭（可多選）</h2>
+  <div class="checks" id="outfits"></div>
+
+  <h2 id="hScene">場景（可多選）</h2>
+  <div class="checks" id="scenes"></div>
+
+  <div id="frameRow"><h2>鏡頭</h2><div class="row">
+    <label>構圖<br><select id="frame">
+      <option value="half" selected>半身（頭到大腿中，推薦）</option>
+      <option value="full">全身</option>
+      <option value="noface">胸口到大腿（不露臉，包最大）</option>
+      <option value="side">側身半身（臉轉開）</option>
+      <option value="hand">手部特寫（開扣、拿東西）</option>
+      <option value="">不指定</option>
+    </select></label>
+    <label>機位<br><select id="angle">
+      <option value="eye" selected>平視（自然）</option>
+      <option value="low">低角度仰拍（腿長、氣場強）</option>
+      <option value="high">略高俯拍（親近、女友視角）</option>
+      <option value="side">側面跟拍（走路側影）</option>
+      <option value="back">背後跟拍（回頭或背影）</option>
+      <option value="over">隔著前景偷拍（隔著植物或玻璃）</option>
+      <option value="mix">隨機</option>
+    </select></label>
+    <label>視線<br><select id="gaze">
+      <option value="away" selected>看旁邊（生活感）</option>
+      <option value="cam">看鏡頭（像男/女友幫拍）</option>
+      <option value="mix">隨機（約 3 成看鏡頭）</option>
+    </select></label>
+  </div>
+  </div>
+  <h2 id="hPose">動作</h2>
+  <select id="pose" style="width:100%"></select>
+  <textarea id="poseCustom" placeholder="或自己寫一句英文動作（會取代上面的選項）" style="margin-top:8px"></textarea>
+
+  <h2>出圖設定</h2>
+  <div class="row">
+    <label>模型<br><select id="model">
+      <option value="gemini-3.1-flash-image-preview">Nano Banana 2（快、便宜）</option>
+      <option value="gemini-3-pro-image-preview" selected>Nano Banana Pro（細、穩，包最準，推薦）</option>
+    </select></label>
+  </div>
+  <div class="row">
+    <label>生成方式<br><select id="howMany"><option value="total" selected>指定總張數</option><option value="cross">全部交叉組合</option></select></label>
+    <label><span id="perLbl">總張數</span><br><select id="per"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></label>
+  </div>
+  <div class="row">
+    <label>解析度<br><select id="size"><option value="">預設</option><option value="1K">1K</option><option value="2K" selected>2K</option></select></label>
+    <label>比例<br><select id="ratio"><option value="4:5" selected>4:5 貼文</option><option value="9:16">9:16 限動</option><option value="1:1">1:1</option></select></label>
+  </div>
+  <label class="note">自訂模型代碼（Google 改版時用，平常留空）<br><input id="modelCustom" style="width:100%" placeholder="例如 gemini-3.1-flash-image-preview"></label>
+
+  <div class="summary" id="summary"></div>
+  <div class="actions">
+    <button id="go">開始生成</button>
+    <button class="ghost" id="stop" disabled>停止</button>
+    <button class="ghost" id="dlAll" disabled>全部下載</button>
+  </div>
+  <details><summary class="note">查看第一組送出的完整指令</summary><pre id="preview"></pre></details>
+</aside>
+<section class="out">
+  <div class="status" id="status">選好組合後按「開始生成」。</div>
+  <div class="grid" id="grid"></div>
+</section>
+</main>
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
+
+<script>
+const REF = {
+  m_face:"data:image/jpeg;base64,__m_face__",
+  m_daily:"data:image/jpeg;base64,__m_daily__",
+  m_sheet:"data:image/jpeg;base64,__m_sheet__",
+  f_face:"data:image/jpeg;base64,__f_face__",
+  f_edit:"data:image/jpeg;base64,__f_edit__",
+  f_sheet:"data:image/jpeg;base64,__f_sheet__"
+};
+
+const RULES = `Editorial fashion photograph for a minimalist leather bag brand. Quiet luxury mood.
+Background: for product-page shots, a plain warm oat-beige studio wall (#EDE7DC), seamless, no props. For everyday or editorial shots, use the scene named below instead.
+Lighting: soft natural window light from the left. A gentle shadow on the far cheek and under the jaw, soft natural highlights on the nose bridge, cheekbones and lips, a small catchlight in the eyes. No harsh flash.
+Camera: 50mm lens, eye level, shallow depth of field, sharp focus on the bag.
+Color grading: muted, warm neutrals, low contrast, film-like.
+Wardrobe: plain clothes in charcoal, oat, cream or stone grey. No logos, no text, no patterns.
+The bag must look exactly like the uploaded bag photo: same shape, proportions, leather color, stitching and hardware. Do not add any logo or text to the bag. Hardware keeps exactly the shapes and marks visible in the product photos and nothing more: never add letters, words, monograms, emblems or brand logos to any buckle, zipper pull or rivet. No hang tags, no labels, no price tags. Never invent top handles or any hardware that is not visible in the product photos, and never swap the hardware for a different style (for example a gold or brass belt buckle): the front buckle, its color and finish stay exactly as in the photos.
+No jewelry except a simple watch. No sunglasses.
+Shot on 35mm film, Kodak Portra 400, visible fine grain, slightly soft focus at the edges.
+Real human skin: visible pores on the nose, cheeks and forehead, fine peach fuzz, faint natural redness, subtle texture under close inspection. Hair with flyaways. Fabric with wrinkles and lint.
+Natural photographic noise and fine film grain across the whole image, including on the skin. Not denoised, not smoothed, not retouched.
+@@CANDID@@ No influencer face, no beauty filter, no plastic or waxy skin, no exaggerated anime-like eyes, no perfect symmetry.
+These realism details must not change the model's face, which stays exactly as in the reference image.
+Vertical composition with generous empty space.`;
+const CANDID = "Candid snapshot feel, slightly off-center framing, not a perfect symmetrical pose. Avoid glossy, airbrushed, CGI or overly sharp look.";
+const NOCANDID = "Avoid glossy, airbrushed, CGI or overly sharp look.";
+const REAL_DAILY = `Realism (most important, keep the model-level beauty but put realism and everyday life first):
+- Make it look like a real photo of a real person that could be posted on social media, not an advertising model shot and not AI-generated.
+- Skin is not uniformly smooth: keep pores, fine facial hair, faint natural redness and soft natural shadows. No beauty filter, no CGI sheen, no plastic gloss. Keep her light makeup subtle and realistic.
+- Face: realistic, balanced bone structure and feature placement. Irises not enlarged, natural amount of eye white, natural eyelid thickness. Very slight natural left-right asymmetry in brows, eye corners and mouth corners; never perfectly symmetrical.
+- Expression: relaxed, only the corners of the mouth and eyes move slightly; no posed smile. Gaze slightly away from the lens, not a straight stare.
+- Hair is not perfectly even: natural flyaways, a few lifted strands, uneven clumps.
+- Hands and fingers: correct count, joints, length and natural overlaps.
+- Not posed for the camera: a moment caught in the middle of everyday life.
+- Lighting only from available window light and existing light at the location.
+- Framing not too perfect: slightly tilted, uneven margins, like someone snapped it casually.
+- Smartphone image quality: slight hand shake, phone-typical noise and a touch of roughness in resolution.
+- Light and integration: exposure is set for the scene, not for the person; the person is not brighter or cleaner than the surroundings and is not lit like a studio. Outdoors, prefer the sun behind or beside them, with irregular shadows and light patches falling on them and the ground in the same way.
+- Edges are never a clean cut-out: soft transition where the outline meets the background, a slight backlight halo on hair and shoulders, the same color temperature on the person as on the scene, the background a little less sharp than them, not a composited look. Out-of-focus foreground elements may partly overlap a frame edge.`;
+const REAL_EDIT = `Realism: skin keeps visible pores, fine facial hair and natural tonal variation, no airbrushing or CGI sheen. Realistic, balanced facial structure with very slight natural asymmetry; irises not enlarged, natural eye white and eyelid thickness. Hair with a few natural flyaways. Hands with correct fingers and joints. Polished but clearly a real photo of a real person. Same light and color temperature on the person as on the setting, soft natural edges, never a cut-out or composited look.`;
+const FRAMES={
+ half:"Framing: from the top of the head to mid-thigh, legs cut off below mid-thigh; the bag large, clearly visible and sharp. Placed slightly off-center. Shot from about two meters away with the phone's 2x zoom, so there is no wide-angle distortion.",
+ full:"Framing: full body head to toe, placed slightly off-center, shot from a few meters away with a 2x zoom so there is no wide-angle distortion.",
+ noface:"Framing: cropped from just below the chin to mid-thigh; the face is not shown. The bag is the visual focus, large and sharp in the center-right of the frame.",
+ side:"Framing: waist-up three-quarter view, the body turned slightly away; the bag on the side closer to the camera, clearly visible and sharp; the face turned to the side.",
+ hand:"Framing: close crop from shoulder to hip on the bag worn crossbody; a hand is unclipping the front buckle or taking something out of the bag. Focus on the bag and the hand; the face is not in the frame."};
+const ANGLES={
+ eye:"Camera angle: eye level, natural, straight-on or slightly to one side.",
+ low:"Camera angle: low angle from about waist height, tilted slightly upward, slightly tilted horizon; the subject looks tall with long legs and a strong presence, often leaning against a wall or pillar with one hand in a pocket. The bag at the hip is close to the camera and large. Keep only mild perspective, no extreme wide-angle distortion of the face.",
+ high:"Camera angle: slightly above eye level, looking a little down at the subject, as if the partner taking the photo is standing close and is a bit taller; intimate and approachable.",
+ side:"Camera angle: from the side, walking alongside the subject at the same pace, capturing a side profile mid-stride; the bag on the side facing the camera.",
+ back:"Camera angle: from slightly behind and to the side, following the subject; they glance back over the shoulder or keep walking away. The bag on the shoulder clearly visible from behind.",
+ over:"Camera angle: shot through an out-of-focus foreground (leaves, a shop window reflection or a doorway edge), as if candidly captured from a little distance; the foreground softly frames part of the image."};
+const GAZE={
+ away:"Gaze for this photo (overrides any gaze described above): looking ahead or to the side past the camera, caught mid-moment, not posing.",
+ cam:"Gaze for this photo (overrides any gaze described above): looking into the camera warmly and naturally, as if at the partner taking the photo, with a soft genuine smile; relaxed, not a posed model stare."};
+const PHONE = "Camera for everyday shots (replaces the 35mm film look): a candid photo a friend took on a smartphone main camera, natural colors, slight imperfect framing, a little motion in the background, unedited.";
+
+const STILL_BASE = `Still-life product photograph for a minimalist leather bag brand. Quiet luxury mood, like a page from a slow-living lifestyle magazine.
+The bag is the uploaded product photo. Treat it as a real object that must stay exactly the same: identical shape, proportions, size, leather color and grain, stitching, zippers, straps, buckles and every piece of hardware. Do not redesign, simplify, add or remove any part. Do not add any logo, text, emboss or engraving. Hardware keeps exactly the shapes and marks visible in the product photos and nothing more: never add letters, words, monograms, emblems or brand logos to any buckle, zipper pull or rivet. No hang tags, no labels, no price tags.
+Only change the setting, props, lighting and camera angle around the bag.
+Lighting: soft natural window light from the left, gentle realistic shadow under the bag, subtle highlights showing the leather texture. No harsh flash.
+Color grading: muted, warm neutrals (oat, cream, charcoal, stone), low contrast, film-like, natural fine grain. Not glossy, not CGI, not a 3D render.
+Props stay small and secondary, plain and unbranded, no readable text anywhere. Nothing covers or overlaps the bag's hardware. The front buckle is always fully visible and faces the camera.
+Camera: 50mm or 85mm lens, shallow depth of field, sharp focus on the bag, generous empty space.`;
+
+const COUPLE_ID = `The man: the exact same man as Image 1 (face reference). Same face, Taiwanese facial proportions, age 25, 185 cm, tall and slender with broad shoulders, fair East Asian skin, his own sharp eye shape from the reference with a calm, confident gaze, thick black hair swept up and back with a few loose strands. A gentle, tasteful boyfriend. Do not change his identity.
+The woman: the exact same woman as the woman's face reference. Same identity, with a small, slim oval face (not wide, not long), age 26, 170 cm, very fair cool-toned East Asian skin (冷白皮), long sleek black hair, clean makeup with defined brows and a muted rose lip. A confident, independent city woman.
+They are a young couple, about 15 cm height difference, natural and at ease with each other: real affection shown through small gestures, not posed wedding-photo style, not cheesy. Both faces must stay exactly as in their references even though they are in the same frame; never blend their features.
+Bag: only the leather bag from the uploaded product photos, unless this photo says they each carry an identical one. No other bags.`;
+const M = {
+ c:{
+  daily:{
+   refs:[["m_face","男模臉孔","the man's face reference (identity to keep)"],["m_daily","男模日常","another reference of the same man"],["f_face","女模臉孔","the woman's face reference (identity to keep)"]],
+   base:COUPLE_ID+`\nCandid everyday moment, as if a friend snapped it on the street.`,
+   outfits:[
+    ["他：炭灰針織＋米白寬褲｜她：燕麥開襟＋白上衣＋炭灰寬褲","He wears a loose charcoal knit sweater with wide cream trousers and white canvas sneakers. She wears an oat oversized knit cardigan over a white top, charcoal wide-leg trousers and leather loafers."],
+    ["他：海軍藍工裝外套＋深色牛仔｜她：藍白條紋襯衫＋直筒牛仔","He wears a navy chore jacket over a cream T-shirt with dark straight jeans and white sneakers. She wears a blue-and-white striped shirt with straight-leg jeans and white sneakers."],
+    ["他：白牛津＋石灰卡其｜她：淺藍牛津＋高腰燕麥褲","He wears an oversized white oxford shirt with stone grey chinos and brown suede loafers. She wears a light blue oxford shirt tucked into high-waisted oat trousers with a slim belt and loafers."],
+    ["他：黑高領＋駝色開襟｜她：黑高領＋駝色寬褲","He wears a black turtleneck with a camel cardigan and charcoal trousers. She wears a black fitted turtleneck with camel wide trousers and pointed loafers."],
+    ["【年輕】他：灰帽T＋工裝褲｜她：短版燕麥開襟＋寬褲牛仔","He wears an oversized heather-grey hoodie with loose charcoal cargo trousers and chunky white sneakers. She wears a cropped oat knit cardigan buttoned as a top with light-wash wide-leg jeans and white sneakers."],
+    ["【年輕】他：燕麥教練外套＋黑T｜她：燕麥飛行外套＋白T＋黑褲","He wears an oat coach jacket over a black T-shirt with wide black trousers. She wears a short oat bomber jacket over a white T-shirt with straight black jeans and ballet flats."],
+    ["【年輕】他：條紋襯衫＋白T｜她：白襯衫＋丹寧短裙","He wears an open blue-and-white striped shirt over a white T-shirt with stone chino shorts and white sneakers. She wears an oversized crisp white shirt with a light-wash denim mini skirt and canvas sneakers."]],
+   scenes:[["台北安靜巷弄","a quiet Taipei alley"],["咖啡廳窗邊","a cafe table by the window"],["等紅綠燈的斑馬線","waiting at a Taipei crosswalk"],["傍晚河濱步道","a riverside path at golden hour"],["書店走道","a bookstore aisle"],["公園長椅","a park bench under trees"],["捷運月台","a metro platform"],["商品頁燕麥背景","a plain warm oat-beige studio wall (#EDE7DC), product-page shot"]],
+   poses:[
+    "He wears the bag crossbody; she holds his arm and glances down at the bag, smiling.",
+    "She wears the bag on her shoulder while he stands beside her, looking at her with a small smile. The same bag clearly suits her too.",
+    "He is helping her adjust the bag's leather shoulder strap on her shoulder, both looking down at it, a candid in-between moment.",
+    "They each carry an identical bag (same model, same color), walking side by side in step.",
+    "Seen from behind, they walk away side by side; the bag on his shoulder is at the center of the frame.",
+    "They sit side by side on a bench with the bag resting between them, talking and laughing."]
+  },
+  edit:{
+   refs:[["m_face","男模臉孔","the man's face reference (identity to keep)"],["f_face","女模臉孔","the woman's face reference (identity to keep)"],["f_edit","女模形象","another reference of the same woman"]],
+   base:COUPLE_ID+`\nOld money editorial for a quiet luxury brand: calm, cool expressions, relaxed confident postures, magazine-cover mood. Full-color editorial in muted warm tones (charcoal, oat, cream), soft directional window light, gentle contrast. Everything plain and well-fitted, no visible logos.`,
+   outfits:[
+    ["他：米白麻花毛衣＋淺藍牛津｜她：駝色大衣＋高領＋寬西褲","He wears a cream cable-knit sweater over a light blue oxford shirt with charcoal trousers and suede loafers. She wears an oversized camel wool coat open over a fine-knit turtleneck and wide tailored trousers with pointed loafers."],
+    ["他：駝色大衣＋細針織高領｜她：炭灰西裝外套披肩","He wears a camel wool overcoat over a fine-knit turtleneck with charcoal trousers. She wears a charcoal blazer over her shoulders, a cream knit and high-waisted oat trousers with slingback heels."],
+    ["他：炭灰針織Polo＋打褶褲｜她：米白喀什米爾＋緞面中長裙","He wears a charcoal knit polo with pleated wool trousers and suede loafers. She wears a cream cashmere knit with a long fluid satin midi skirt and pointed flats."]],
+   scenes:[["窗邊（預設）","by a tall window in a quiet, elegant apartment"],["老公寓樓梯間","an old apartment stairwell with soft daylight"],["飯店大廳","a calm hotel lobby"],["畫廊白牆","a minimal gallery wall"]],
+   poses:[
+    "He leans against the window frame wearing the bag crossbody; she stands close, one hand resting lightly on the bag strap.",
+    "She wears the bag on her shoulder, looking into the camera; he stands half a step behind her, looking at her.",
+    "Both look into the camera, standing shoulder to shoulder; the bag hangs at his side, clearly visible.",
+    "They each carry an identical bag, standing a little apart, turned slightly toward each other."]
+  }
+ },
+ p:{
+  still:{
+   refs:[],
+   base:STILL_BASE,
+   outfits:[
+    ["不放道具","No props, only the bag."],
+    ["一杯咖啡","A small ceramic cup of black coffee beside the bag."],
+    ["摺好的針織衫","A neatly folded oat knit sweater next to the bag."],
+    ["一本書＋眼鏡","A closed linen-bound book with no title and a pair of thin glasses."],
+    ["手錶＋鑰匙","A simple leather-strap watch and a set of keys placed casually beside the bag."],
+    ["乾燥花","A few dried flower stems in a small stone vase in the background."],
+    ["【隨身物平拍】她的日常","What's-in-my-bag flat lay: around the bag, neatly arranged with breathing space: a slim black leather card wallet, a smartphone face down in a plain beige case, a pair of black acetate sunglasses, a small square perfume bottle with a plain black cap and no label, a black lip balm tube with no text, an ivory hair claw clip, a leather-strap watch, a white wireless earbuds case. Every item is completely unbranded: no logos, no words, no labels anywhere."],
+    ["【隨身物平拍】他的日常（含掌機）","What's-in-my-bag flat lay: around the bag, neatly arranged with breathing space: a dark brown leather bifold wallet, a smartphone face down in a plain black case, a set of keys on a simple ring, black sunglasses, a leather-strap watch, a handheld game console with detachable side controllers in plain grey (no logos), white wireless earbuds case, a compact folding umbrella in charcoal. Every item is completely unbranded: no logos, no words, no labels anywhere."]],
+   scenes:[["燕麥色攝影棚","a plain warm oat-beige studio wall and floor (#EDE7DC), seamless"],["大理石桌面","a honed white-grey marble tabletop"],["亞麻桌布","a wrinkled natural linen tablecloth"],["原木長凳","a light oak wooden bench by a window"],["咖啡廳窗邊桌","a cafe table by a large window, softly blurred background"],["玄關椅子","an entryway chair with a wool coat hanging nearby, as if just arriving home"],["炭黑背景","a deep charcoal backdrop (#1C1B19), low-key, moody"],["米白平面（俯拍專用）","a plain matte off-white paper surface shot from directly above, soft even daylight with gentle natural shadows"]],
+   poses:["Front view, bag standing upright, eye level. The front buckle faces the camera squarely, fully visible and in sharp focus, not cropped, not turned away, not covered by props.","Three-quarter view with the full shoulder strap laid out in a long relaxed loop beside the bag, so the whole strap length and both strap ends are visible. Keep the strap length exactly proportional to the product photo.","Three-quarter angle view showing the front and the side thickness.","Top-down flat lay, bag lying flat with the strap arranged in a soft curve.","Bag lying on its side casually, strap draped loosely.","Close crop on the upper half of the bag, leaving the hardware exactly as in the photo.",
+    "Flat lay from directly above: the bag lies flat in the lower part of the frame with its front buckle facing up and the zipper partly open; the items are arranged around it in a loose, balanced grid with generous gaps. Every item keeps its true real-world size relative to the bag."]
+  }
+ },
+ m:{
+  daily:{
+   refs:[["m_face","臉孔參考"],["m_daily","日常參考"],["m_sheet","三視圖"]],
+   base:`Model: the exact same man as the uploaded face reference image. This is the same person, only in different clothes and a different place. Do not change his face in any way.
+Extremely handsome Taiwanese man, 25 years old, 185 cm, tall and slender with broad shoulders.
+Sharp V-shaped jawline, high straight nose, his own eye shape exactly as in the reference (do not add or change double eyelids), sharp dark brown eyes with a calm, confident gaze, outer corners level, brows relaxed and straight, never knitted or sad, straight thick eyebrows, fair East Asian skin, not tanned.
+Thick black hair with volume, swept up and back, a few loose strands falling over the forehead, slightly more relaxed than in the reference.
+Aura: a gentle, tasteful boyfriend type, relaxed and quietly confident, approachable, not an idol, not a posing fashion model.
+Expression: relaxed and confident, a slight closed-mouth smile mostly at the corners of the mouth, eyes calm and slightly narrowed with quiet confidence. Keep his cool, handsome look; not sad, not tired, not a big grin.
+Posture: relaxed, mid-step, arms swinging naturally; a thumb lightly hooked on the bag strap, never gripping it like a seatbelt.
+When crossbody, the bag sits high at his side near the hip, not hanging low in front.
+Bag: only the leather bag from the uploaded product photo. If no product photo is uploaded, he carries no bag at all.`,
+   outfits:[
+    ["炭灰長袖針織Polo（不紮）＋石灰直筒褲","A relaxed-fit charcoal fine-knit long-sleeve polo, untucked, sleeves pushed up slightly, straight-leg stone-grey trousers with a clean drape, dark suede loafers, a simple watch with a black leather strap. Effortless, not formal."],
+    ["牛津襯衫外搭白T＋深藍卡其褲","An open light blue oxford shirt worn loosely over a plain white T-shirt, sleeves rolled, straight dark navy chinos, white minimal leather sneakers, a simple watch."],
+    ["炭灰針織＋米白寬褲＋帆布鞋","Loose charcoal knit sweater, wide cream trousers, worn-in white canvas sneakers."],
+    ["白牛津襯衫＋石灰卡其褲＋麂皮樂福","Oversized white oxford shirt untucked, stone grey chinos, brown suede loafers."],
+    ["海軍藍工裝外套＋米白T＋深色牛仔","Navy chore jacket over a cream T-shirt, straight-leg dark jeans, white sneakers."],
+    ["燕麥帽T＋炭灰大衣＋黑褲","Oat hooded sweatshirt under a charcoal wool coat, black trousers, black leather sneakers."],
+    ["淺灰T＋橄欖寬褲＋懶人鞋","Light grey crew-neck T-shirt, olive wide trousers, canvas slip-ons."],
+    ["黑高領＋駝色開襟＋炭灰褲＋短靴","Black turtleneck, camel cardigan, charcoal pleated trousers, dark brown boots."],
+    ["【年輕】寬鬆灰帽T＋炭灰工裝褲＋球鞋","Oversized heather-grey hoodie, loose charcoal cargo trousers, chunky white sneakers."],
+    ["【年輕】米白針織背心＋白T＋寬褲牛仔","Cream knit vest over a white T-shirt, light-wash wide-leg jeans, canvas sneakers."],
+    ["【年輕】燕麥教練外套＋黑T＋黑寬褲","Oat coach jacket over a black T-shirt, wide black trousers, black leather sneakers."],
+    ["【年輕】超大條紋襯衫＋白T＋卡其短褲","Oversized blue-and-white striped shirt worn open over a white T-shirt, stone chino shorts, white sneakers and white socks."],
+    ["【年輕】炭灰針織開襟＋白T＋直筒牛仔","Charcoal knit cardigan over a white T-shirt, straight mid-wash jeans, white sneakers."]],
+   scenes:[["台北安靜巷弄","a quiet Taipei alley"],["咖啡廳吧台","a cafe counter"],["等紅綠燈的斑馬線","waiting at a crosswalk"],["書店走道","a bookstore aisle"],["河濱步道","a riverside path"],["捷運月台","a metro platform"],["傍晚店門口","a shopfront at dusk"],["商品頁燕麥背景","a plain warm oat-beige studio wall (#EDE7DC), product-page shot"]],
+   poses:["He carries the bag on his right shoulder, one hand lightly holding the strap.","He wears the bag crossbody, walking naturally.","He wears the bag on one shoulder, the strap in one hand, mid-stride.","Close-up from chest to hip, focusing on the bag against his sweater."]
+  },
+  edit:{
+   refs:[["m_face","臉孔參考"],["m_sheet","三視圖"]],
+   base:`Model: the exact same man as the uploaded face reference image. Same face shape, face length, jaw, eyes, nose, lips and age (25 years old). Do not make his face longer, sharper or more chiseled; keep his natural Taiwanese facial proportions from the reference. Only his expression, outfit and setting change.
+185 cm, tall and slender with broad shoulders. Fair East Asian skin, not tanned.
+Eyes: his own eye shape exactly as in the reference (do not add double eyelids), sharp and calm, brows relaxed and straight, never knitted or sad.
+Expression: a cool, calm gaze, sometimes looking directly into the camera. Relaxed face, effortless, no tension in the brows or mouth.
+Pose: body turned slightly to one side, relaxed weight on one leg, leaning or sitting by the window. Not standing square to the camera.
+Thick black hair with volume, swept up and back, a few loose strands falling over the forehead.
+Old money style, relaxed and effortless. Suede loafers. Everything plain, well-fitted, no visible logos.
+Full-color editorial portrait in muted warm tones (charcoal, oat, cream), soft directional window light, gentle contrast, magazine cover mood.
+Bag: only the leather bag from the uploaded product photo. If no product photo is uploaded, he carries no bag at all.`,
+   outfits:[
+    ["米白麻花毛衣＋淺藍牛津","Cream cable-knit sweater over a light blue oxford shirt, charcoal trousers."],
+    ["炭灰針織Polo＋打褶羊毛褲","Charcoal knit polo with pleated wool trousers."],
+    ["駝色大衣＋細針織高領","Camel wool overcoat over a fine-knit turtleneck, charcoal trousers."],
+    ["毛衣披肩＋白襯衫","A cream sweater draped over the shoulders of a crisp white shirt, stone trousers."]],
+   scenes:[["窗邊（預設）","by a large window in a quiet, elegant interior"],["老公寓樓梯間","an old apartment stairwell with soft daylight"],["飯店大廳","a calm hotel lobby"],["畫廊白牆","a minimal gallery wall"],["商品頁燕麥背景","a plain warm oat-beige studio wall (#EDE7DC), product-page shot"]],
+   poses:["He carries the bag on his shoulder, one hand in his pocket.","He wears the bag crossbody, leaning against the window frame.","He sits by the window with the bag resting beside him.","Half-body portrait, the bag strap across his chest."]
+  }
+ },
+ f:{
+  daily:{
+   refs:[["f_face","臉孔參考"],["f_sheet","三視圖"]],
+   base:`Model: the exact same woman as the uploaded face reference image, the same person in every photo. Small, slim oval face (not wide, not long), model proportions about 7.5 to 8 heads tall. Age 26, 170 cm, tall and slender.
+Long black hair, sleek and glossy, worn loose, sometimes one side tucked behind her ear.
+Skin: very fair, cool-toned East Asian skin (冷白皮), as fair as in the reference. Do not let warm indoor or street light turn her skin yellow or tan.
+Aura: a confident, independent city woman. Calm, self-assured, a little aloof, someone who knows where she is going. Not tired, not shy, not cute, not an office worker on her way home.
+Expression: clear focused eyes, chin slightly lifted, lips relaxed with a faint hint of a smile at one corner.
+Posture: shoulders back and open, purposeful stride or relaxed stance, often one hand lightly on the bag strap.
+Makeup: clean fresh skin, defined natural brows, subtle eyeliner at the outer corners, soft blush and contour, a muted rose lip.
+Bag: only the leather bag from the uploaded product photo. If no product photo is uploaded, she carries no bag at all.`,
+   outfits:[
+    ["米色風衣＋黑針織＋炭灰西褲","A tailored oat-beige trench coat worn open over a fitted black knit top, high-waisted straight charcoal trousers, black leather loafers."],
+    ["白皺棉襯衫＋米白A字裙＋細黑皮帶","A lightly crinkled white cotton shirt with the collar open and sleeves loosely rolled, tucked into a cream A-line midi skirt with a slim black leather belt, a fine gold pendant necklace, black ballet flats."],
+    ["燕麥開襟＋白上衣＋炭灰寬褲","Oat oversized knit cardigan over a white top, charcoal wide-leg trousers, leather loafers."],
+    ["藍白條紋襯衫＋直筒牛仔","Striped blue-and-white shirt, straight-leg jeans, white sneakers."],
+    ["米白針織背心＋灰色中長裙","Cream knit vest over a white shirt, grey midi skirt, ballet flats."],
+    ["黑高領＋駝色寬褲","Black fitted turtleneck, camel wide trousers, pointed loafers."],
+    ["炭灰西裝外套＋白T＋淺牛仔","Oversized charcoal blazer, white T-shirt, light blue jeans, sneakers."],
+    ["灰針織洋裝＋駝色長大衣","Soft grey knit dress with a long camel coat, ankle boots."],
+    ["【年輕】短版燕麥開襟當上衣＋淺色寬褲牛仔＋白球鞋","Cropped oat knit cardigan buttoned up and worn as a top, high-waisted light-wash wide-leg jeans, clean white sneakers."],
+    ["【年輕】寬鬆灰帽T＋黑色百褶短裙＋樂福鞋","Oversized heather-grey hoodie, black pleated mini skirt, white crew socks, black leather loafers."],
+    ["【年輕】米白短版T＋炭灰降落傘褲＋球鞋","Fitted cream baby tee, charcoal parachute pants cinched at the ankle, chunky white sneakers."],
+    ["【年輕】燕麥短版飛行外套＋白T＋黑直筒褲","Short oat bomber jacket over a white T-shirt, straight black jeans, black ballet flats."],
+    ["【年輕】超大白襯衫＋丹寧短裙＋長襪","Oversized crisp white shirt with sleeves pushed up, light-wash denim mini skirt, ankle socks and canvas sneakers."],
+    ["【年輕】條紋長袖T＋吊帶寬褲","Navy-and-cream striped long-sleeve tee under stone-grey wide overalls, white sneakers, hair in a loose low ponytail."],
+    ["【露膚】黑緞細肩帶＋肩披西裝外套＋淺色牛仔","A black satin slip camisole with an oversized charcoal blazer draped over her shoulders, light straight-leg jeans, black mules. Tasteful and elegant."],
+    ["【露膚】一字肩針織＋高腰西裝短褲＋樂福","A fitted cream off-shoulder knit top showing her collarbones, high-waisted oat tailored shorts, black loafers. Tasteful and elegant."],
+    ["【露膚】短版開襟露腰＋低腰寬褲","A cropped fitted oat cardigan buttoned up showing a little of her waist, low-rise charcoal wide trousers, white sneakers. Tasteful and elegant."],
+    ["【露膚】掛脖黑針織＋米白緞面開衩裙","A black halter-neck knit top baring her shoulders, a cream satin midi skirt with a side slit, strappy black sandals. Tasteful and elegant."]],
+   scenes:[["台北安靜巷弄","a quiet Taipei alley"],["窗邊咖啡桌","a cafe table by the window"],["花店門口","a flower stall"],["書店走道","a bookstore aisle"],["美術館大廳","a museum lobby"],["公園長椅","a park bench"],["麵包店排隊","a bakery queue"],["商品頁燕麥背景","a plain warm oat-beige studio wall (#EDE7DC), product-page shot"]],
+   poses:["She carries the bag on her shoulder, arm relaxed, standing slightly turned.","She holds the bag in front of her with both hands, looking down at it.","She wears the bag crossbody, walking naturally.","Close-up of her hand resting on the bag, showing the leather texture."]
+  },
+  edit:{
+   refs:[["f_face","臉孔參考"],["f_edit","形象參考"],["f_sheet","三視圖"]],
+   base:`Model: the exact same woman as the uploaded face reference image. Same identity in every photo, with a small, slim oval face (not wide, not long). Age 26. Only her expression, outfit and setting change.
+Tall and slender, 170 cm, elegant posture.
+Skin: very fair, cool-toned East Asian skin (冷白皮), as fair as or fairer than in the reference. Keep her skin neutral and cool even though the scene has warm tones; do not let the warm light turn her skin yellow or tan. Keep her clearly East Asian features.
+Expression: calm and quietly aloof (清冷感), no smile, lips softly closed; sometimes a confident direct look into the camera.
+Pose and framing: relaxed fashion-editorial pose with attitude, weight on one leg, leaning against the window frame, sitting on the windowsill or a chair, or one hand in a trouser pocket. Not standing stiffly in the center. Three-quarter or knee-up framing, 85mm lens, slightly off-center.
+Same long black hair as the reference, worn loose with soft waves.
+Makeup: soft visible makeup, not bare-faced. Even, fresh complexion; soft pink blush; neatly shaped brows; thin brown eyeliner and mascara; a rosy-pink lip tint.
+Old money style, quiet and elegant. Pointed-toe leather loafers or slingback heels. Sharp, modern tailoring, like a Paris fashion editor off duty, not schoolgirl or preppy. Small pearl earrings at most. Everything plain, well-fitted, no visible logos.
+Full-color editorial portrait in muted warm tones (charcoal, oat, cream), soft directional window light, gentle contrast, magazine cover mood.
+Bag: only the leather bag from the uploaded product photo. If no product photo is uploaded, she carries no bag at all.`,
+   outfits:[
+    ["駝色大衣＋高領＋寬西褲","Oversized camel wool coat worn open over a fine-knit turtleneck and wide tailored trousers."],
+    ["淺藍牛津＋高腰燕麥褲＋皮帶","Crisp light blue oxford shirt with sleeves rolled, tucked into high-waisted oat trousers with a slim leather belt."],
+    ["米白喀什米爾＋緞面中長裙","Cream cashmere knit with a long fluid satin midi skirt."],
+    ["炭灰西裝外套披肩","Charcoal blazer worn over the shoulders, cream knit, high-waisted oat trousers."]],
+   scenes:[["巴黎風窗邊（預設）","by a tall Parisian-style window in a quiet, elegant apartment"],["老公寓樓梯間","an old apartment stairwell with soft daylight"],["飯店大廳","a calm hotel lobby"],["畫廊白牆","a minimal gallery wall"],["商品頁燕麥背景","a plain warm oat-beige studio wall (#EDE7DC), product-page shot"]],
+   poses:["She carries the bag on her shoulder, one hand in her trouser pocket.","She holds the bag by its handle at her side, leaning against the window frame.","She sits on the windowsill with the bag on her lap.","Knee-up portrait, the bag strap resting on her shoulder."]
+  }
+ }
+};
+
+const STYLE_COLORS="Colors stay within black, white, cream, oat, camel, charcoal, stone grey and denim blue, so the black leather bag stays the one strong accent. No logos, no text, no busy patterns.";
+const STYLES={
+ f:{
+  sharp:{name:"俐落城市",pools:[
+   [["","",3],["米色風衣","an open oat-beige tailored trench coat"],["炭灰西裝外套","an oversized charcoal blazer worn open"],["黑長大衣","a long black wool coat worn open"],["駝色短大衣","a short camel wool coat"]],
+   [["黑針織","a fitted black ribbed knit top"],["白襯衫","a crisp white shirt, top buttons undone"],["米白高領","a cream fine-knit turtleneck"],["黑背心","a fitted black tank top"],["灰針織","a soft grey fine-knit sweater"]],
+   [["炭灰直筒西褲","high-waisted charcoal straight trousers"],["石灰寬褲","stone-grey wide tailored trousers"],["深色直筒牛仔","dark straight-leg jeans"],["黑色窄裙","a black midi pencil skirt"],["黑西褲","slim black tailored trousers"]],
+   [["黑樂福","black leather loafers"],["尖頭露跟鞋","pointed black slingback heels"],["白色極簡球鞋","minimal white leather sneakers"],["黑短靴","black ankle boots"]],
+   [["","",2],["金色細圈耳環","thin gold hoop earrings"],["簡約手錶","a simple watch"],["珍珠耳釘","small pearl studs"]]]},
+  oldmoney:{name:"輕熟老錢",pools:[
+   [["白皺棉襯衫","a lightly crinkled white cotton shirt, collar open, sleeves loosely rolled"],["象牙絲質襯衫","an ivory silk blouse"],["燕麥V領羊絨","an oat cashmere V-neck sweater"],["淺藍牛津襯衫","a light blue oxford shirt"],["象牙針織Polo","an ivory knit polo"]],
+   [["米白中長A字裙","a cream A-line midi skirt"],["象牙亞麻寬褲","ivory wide-leg linen trousers"],["石灰百褶裙","a stone-grey pleated midi skirt"],["燕麥高腰西褲","high-waisted oat tailored trousers"],["緞面長裙","a fluid champagne satin midi skirt"]],
+   [["","",2],["肩披毛衣","a cream sweater draped over the shoulders"],["駝色大衣","a camel coat worn open"]],
+   [["","",1],["細黑皮帶","a slim black leather belt"],["雙圈細黑皮帶","two slim black leather belts wrapped at the waist"]],
+   [["芭蕾平底鞋","black ballet flats"],["樂福鞋","dark leather loafers"],["露跟低跟鞋","low slingback heels"]],
+   [["金色細項鍊","a fine gold pendant necklace"],["珍珠耳環","pearl earrings"],["金色細項鍊＋小耳環","a fine gold necklace and small gold studs"]]],
+   hair:[["","",1],["深棕大波浪","long deep-brown hair with soft loose waves"],["低盤髮","black hair in a loose low bun with face-framing strands"]]},
+  young:{name:"年輕休閒",pools:[
+   [["短版開襟當上衣","a cropped oat cardigan buttoned up as a top"],["灰帽T","an oversized heather-grey hoodie"],["米白短版T","a fitted cream baby tee"],["超大白襯衫","an oversized white shirt, sleeves pushed up"],["條紋長袖T","a navy-and-cream striped long-sleeve tee"]],
+   [["淺色寬褲牛仔","light-wash wide-leg jeans"],["黑色百褶短裙","a black pleated mini skirt"],["降落傘褲","charcoal parachute pants"],["丹寧短裙","a light-wash denim mini skirt"],["黑直筒褲","straight black jeans"]],
+   [["","",3],["燕麥短版飛行外套","a short oat bomber jacket"],["丹寧外套","a light denim jacket"]],
+   [["白球鞋","clean white sneakers"],["樂福鞋＋白襪","black loafers with white crew socks"],["帆布鞋","canvas sneakers"],["芭蕾平底鞋","black ballet flats"]]],
+   hair:[["","",2],["低馬尾","hair in a loose low ponytail"],["半紮髮","hair half-up with a small clip"]]},
+  skin:{name:"露膚輕熟",note:"Tasteful and stylish, fashion-magazine level, confident and elegant, never vulgar.",pools:[
+   [["黑色緞面細肩帶","a black satin slip camisole"],["一字肩針織","a fitted off-shoulder knit top showing her collarbones and shoulders"],["短版開襟露腰","a cropped fitted cardigan buttoned up, showing a little of her waist"],["掛脖針織","a halter-neck knit top baring her shoulders"],["方領合身上衣","a fitted square-neck top"],["露背黑針織","a black knit top with an open back"],["單肩上衣","a one-shoulder fitted top"],["無袖高領","a sleeveless fitted turtleneck baring her arms"]],
+   [["高腰短裙","a high-waisted tailored mini skirt"],["側開衩緞面裙","a satin slip midi skirt with a side slit"],["西裝短褲","high-waisted tailored shorts"],["低腰寬褲","low-rise wide trousers"],["黑色合身中長裙","a fitted black knit midi skirt"],["淺色直筒牛仔","light straight-leg jeans"]],
+   [["","",3],["肩披西裝外套","an oversized blazer draped over her shoulders"],["滑落肩開襟","a loose cardigan slipping off one shoulder"]],
+   [["細帶涼跟鞋","strappy black heeled sandals"],["穆勒鞋","black leather mules"],["尖頭平底鞋","pointed flats"],["樂福鞋","black loafers"]],
+   [["","",1],["金色細鍊","a fine gold chain necklace"],["金色圈耳環","gold hoop earrings"]]],
+   hair:[["","",2],["深棕大波浪","long deep-brown hair with soft loose waves"],["濕髮感塞耳","sleek hair tucked behind one ear"]]}
+ },
+ m:{
+  sharp:{name:"俐落城市",pools:[
+   [["","",2],["炭灰西裝外套","an unstructured charcoal blazer"],["黑色風衣","a black trench coat worn open"],["駝色大衣","a camel overcoat"]],
+   [["白T","a heavyweight white T-shirt"],["黑針織","a fine black knit sweater"],["白牛津","a white oxford shirt"],["灰高領","a grey fine-knit turtleneck"]],
+   [["炭灰西褲","charcoal tailored trousers"],["黑直筒褲","straight black trousers"],["深色牛仔","dark straight jeans"],["石灰打褶褲","stone pleated trousers"]],
+   [["黑樂福","black leather loafers"],["白極簡球鞋","minimal white leather sneakers"],["黑德比鞋","black derby shoes"]],
+   [["","",2],["簡約手錶","a simple watch"]]]},
+  oldmoney:{name:"老錢",pools:[
+   [["針織Polo","a knit polo in oat"],["淺藍牛津","a light blue oxford shirt"],["燕麥羊絨","an oat cashmere crewneck"],["亞麻襯衫","an ivory linen shirt, collar open"]],
+   [["打褶羊毛褲","pleated grey wool trousers"],["象牙亞麻褲","ivory linen trousers"],["燕麥西褲","oat tailored trousers"]],
+   [["","",2],["肩披毛衣","a cream sweater draped over his shoulders"],["海軍藍西裝外套","a navy unstructured blazer"]],
+   [["麂皮樂福","suede loafers"],["皮革樂福","dark leather loafers"]]]},
+  young:{name:"年輕休閒",pools:[
+   [["灰帽T","an oversized grey hoodie"],["白T","a boxy white tee"],["條紋長袖T","a striped long-sleeve tee"],["寬鬆襯衫","an oversized light blue shirt"]],
+   [["寬褲牛仔","wide light-wash jeans"],["工裝褲","stone cargo pants"],["黑直筒褲","straight black jeans"]],
+   [["","",2],["丹寧外套","a denim jacket"],["燕麥飛行外套","an oat bomber jacket"]],
+   [["白球鞋","white sneakers"],["帆布鞋","canvas sneakers"]]]}
+ }
+};
+function pickW(pool){const tot=pool.reduce((a,x)=>a+(x[2]||1),0);let r=Math.random()*tot;for(const x of pool){r-=(x[2]||1);if(r<0)return x}return pool[0]}
+function randOutfit(who,key){
+  const st=STYLES[who]?.[key]; if(!st)return null;
+  const parts=st.pools.map(pickW).filter(x=>x[0]);
+  const hair=st.hair?pickW(st.hair):null;
+  let en=`${st.name==="露膚輕熟"?"":""}`+parts.map(x=>x[1]).join(', ')+'. '+STYLE_COLORS+(st.note?' '+st.note:'');
+  if(hair&&hair[0])en+=`\nHair for this look (overrides the hair described above): ${hair[1]}.`;
+  const zh=`🎲${st.name}：`+parts.map(x=>x[0]).join('＋')+(hair&&hair[0]?'＋'+hair[0]:'');
+  return {en,zh};
+}
+
+const $ = s=>document.querySelector(s);
+let bags=[], results=[], stopFlag=false;
+['f','m'].forEach(w=>['daily','edit'].forEach(md=>{const o=M[w][md]?.outfits;if(!o)return;Object.entries(STYLES[w]).forEach(([k,st])=>o.push([`🎲 ${st.name}（每張隨機）`,'@@RAND:'+k]))}));
+const cur=()=>{const who=document.querySelector('[name=who]:checked').value;return {who, mode: who==='p'?'still':document.querySelector('[name=mode]:checked').value}};
+const cfg=()=>{const c=cur();return M[c.who][c.mode]};
+
+try{ $('#key').value = localStorage.getItem('sm_key')||''; $('#bagDetail').value=localStorage.getItem('sm_bagdetail')||''; $('#bagSize').value=localStorage.getItem('sm_bagsize')||''; }catch(e){}
+$('#bagSize').addEventListener('input',()=>{try{localStorage.setItem('sm_bagsize',$('#bagSize').value)}catch(e){};summary()});
+$('#bagDetail').addEventListener('input',()=>{try{localStorage.setItem('sm_bagdetail',$('#bagDetail').value)}catch(e){};summary()});
+$('#saveKey').onclick=()=>{try{localStorage.setItem('sm_key',$('#key').value.trim());$('#saveKey').textContent='已記住'}catch(e){alert('這個瀏覽器不能記住，下次再貼一次就好')}};
+
+function lastUsed(){try{return JSON.parse(localStorage.getItem('sm_last')||'{}')}catch(e){return{}}}
+function render(){
+  const isP=document.querySelector('[name=who]:checked').value==='p';
+  $('#mode').style.display=isP?'none':'flex';
+  $('#frameRow').style.display=isP?'none':'block';
+  $('#coupleBox').style.display=document.querySelector('[name=who]:checked').value==='c'?'block':'none';
+  drawCouple();
+  $('#hOut').textContent=isP?'道具（可多選）':'穿搭（可多選）';
+  $('#hPose').textContent=isP?'構圖':'動作';
+  $('#hBag').textContent=isP?'包的實拍照（必放，最多 5 張：全身＋細節特寫）':'包的實拍照（最多 5 張：全身＋細節特寫，不放就不背包）';
+  const c=cfg(), k=cur(), last=lastUsed()[k.who+k.mode]||{};
+  $('#refs').innerHTML=c.refs.length?'':'<span class="note">商品模式不用模特參考圖，只用你的包照。</span>';
+  if(c.refs.length)$('#refs').innerHTML=c.refs.map(([id,t])=>`<figure><img src="${REF[id]}"><figcaption>${t}</figcaption></figure>`).join('');
+  $('#outfits').innerHTML=c.outfits.map(([t],i)=>`<label><input type="checkbox" value="${i}" ${i===((last.o??-1)+1)%c.outfits.length?'checked':''}>${i+1}. ${t}${i===last.o?' <span class="note">（上次用過）</span>':''}</label>`).join('');
+  $('#scenes').innerHTML=c.scenes.map(([t],i)=>`<label><input type="checkbox" value="${i}" ${i===((last.s??-1)+1)%c.scenes.length?'checked':''}>${t}${i===last.s?' <span class="note">（上次用過）</span>':''}</label>`).join('');
+  $('#pose').innerHTML='<option value="">（不指定，讓 AI 自然擺）</option>'+c.poses.map((p,i)=>`<option value="${i}">${p}</option>`).join('');
+  summary();
+}
+document.querySelectorAll('[name=who],[name=mode]').forEach(r=>r.onchange=render);
+document.addEventListener('change',e=>{if(e.target.closest('#outfits,#scenes,#per,#model,#size,#howMany,#frame,#gaze,#angle,#real')){$('#perLbl').textContent=$('#howMany').value==='total'?'總張數':'每組張數';summary()}});
+
+let coupleRef=null; try{coupleRef=localStorage.getItem('sm_coupleref')}catch(e){}
+function drawCouple(){
+  $('#coupleShow').innerHTML=coupleRef?`<figure class="bagfig"><img src="${coupleRef}"><button class="bagx" id="coupleX" title="移除">✕</button><span class="bagtag">情侶</span></figure><span class="note" style="align-self:center">已套用</span>`:'<span class="note">尚未設定</span>';
+  const x=document.getElementById('coupleX'); if(x)x.onclick=()=>{coupleRef=null;try{localStorage.removeItem('sm_coupleref')}catch(e){};drawCouple();summary()};
+}
+function useCouple(){return cur().who==='c'&&!!coupleRef}
+function drawBags(){
+  $('#bags').innerHTML=bags.map((b,i)=>`<figure class="bagfig"><img src="${b}"><button class="bagx" data-i="${i}" title="移除這張">✕</button>${i?'':'<span class="bagtag">全身</span>'}${i>0?`<button class="bagup" data-i="${i}" title="設為第 1 張（全身照）">↑1</button>`:''}</figure>`).join('')+(bags.length?`<span class="note" style="align-self:center">${bags.length}/5 張・第 1 張要是全身照</span>`:'');
+  document.querySelectorAll('.bagx').forEach(x=>x.onclick=()=>{bags.splice(+x.dataset.i,1);drawBags()});
+  document.querySelectorAll('.bagup').forEach(x=>x.onclick=()=>{const [b]=bags.splice(+x.dataset.i,1);bags.unshift(b);drawBags()});
+  summary();
+}
+$('#coupleFile').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  coupleRef=await shrink(f); e.target.value='';
+  try{localStorage.setItem('sm_coupleref',coupleRef)}catch(err){alert('瀏覽器空間不足，這次可以用，但下次要重放')}
+  drawCouple(); summary();
+};
+$('#bagFile').onchange=async e=>{
+  const room=5-bags.length;
+  const picked=[...e.target.files];
+  if(!room){alert('最多 5 張，先按 ✕ 移除不要的');e.target.value='';return}
+  if(picked.length>room)alert(`最多 5 張，這次只加入前 ${room} 張`);
+  bags=bags.concat(await Promise.all(picked.slice(0,room).map(f=>shrink(f))));
+  e.target.value='';
+  drawBags();
+};
+function shrink(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1280/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.9))};im.src=r.result};r.readAsDataURL(file)})}
+
+function picks(sel){return [...document.querySelectorAll(sel+' input:checked')].map(i=>+i.value)}
+function jobs(){
+  const o=picks('#outfits'), s=picks('#scenes'), per=+$('#per').value, list=[];
+  const c=cfg(), k=cur(), seen=new Set();
+  const pairs=[];
+  if($('#howMany').value==='total'){
+    if(o.length&&s.length){const sh=[...s].sort(()=>Math.random()-.5);for(let n=0;n<per;n++)pairs.push([o[n%o.length],sh[n%sh.length],n])}
+  }else o.forEach(oi=>s.forEach(si=>{for(let n=0;n<per;n++)pairs.push([oi,si,n])}));
+  pairs.forEach(([oi,si,n])=>{{
+    const job={oi,si,n}, t=c.outfits?.[oi]?.[1]||'';
+    if(t.startsWith('@@RAND:')){let r,tries=0;do{r=randOutfit(k.who,t.slice(7));tries++}while(r&&seen.has(r.zh)&&tries<15);if(r){seen.add(r.zh);job.outfit=r.en;job.outfitZh=r.zh}}
+    list.push(job)}});
+  return list;
+}
+function price(){const m=modelId();return m.includes('pro')?($('#size').value==='4K'?7.5:4.2):2.1}
+function modelId(){return $('#modelCustom').value.trim()||$('#model').value}
+function summary(){
+  const j=jobs(), c=cur();
+  $('#summary').innerHTML=`<b>${c.who==='p'?'商品靜物':({m:'男模',f:'女模',c:'情侶同框'})[c.who]+'・'+(c.mode==='daily'?'日常':'形象')}</b>　${$('#howMany').value==='total'?`勾了 ${picks('#outfits').length} ${c.who==='p'?'種道具':'套穿搭'}、${picks('#scenes').length} 個場景，輪流搭配`:`${picks('#outfits').length} ${c.who==='p'?'種道具':'套穿搭'} × ${picks('#scenes').length} 個場景 × ${$('#per').value} 張`}　→ 這次會生成 <b style="font-size:20px">${j.length} 張</b><br>預估約 NT$${Math.round(j.length*price())}（實際以 Google 帳單為準）・${bags.length?`包照 ${bags.length} 張`:(c.who==='p'?'<span class="err">商品模式要先放包照</span>':'沒放包照，模特不背包')}`;
+  if(j[0])$('#preview').textContent=buildPrompt(j[0]);
+}
+
+function buildPrompt({oi,si,outfit}){
+  const c=cfg(), k=cur();
+  if(k.who==='p'){
+    const pose=$('#poseCustom').value.trim()||(c.poses[$('#pose').value]??'');
+    return [
+      'Reference images in order:\n'+bags.map((_,i)=>`Image ${i+1}: ${i===0?'real product photo of the whole leather bag (the exact object to show)':'close-up detail photo of the same bag (hardware, strap, leather)'}.`).join('\n'),
+      c.base,
+      $('#bagDetail').value.trim()?'Bag details (must match exactly):\n'+$('#bagDetail').value.trim():'',
+      sizeLine(false),
+      `Props: ${c.outfits[oi][1]}`,
+      `Setting: ${c.scenes[si][1]}.`,
+      pose?`Composition: ${pose}`:'',
+      'Final check: the bag must be indistinguishable from the uploaded product photo, and no letters, words or logos appear on any hardware.'
+    ].filter(Boolean).join('\n\n');
+  }
+  const pose=$('#poseCustom').value.trim()||(c.poses[$('#pose').value]??'');
+  let imgs=c.refs.map(([,t,en],i)=>`Image ${i+1}: ${en?en:t==='三視圖'?'character reference sheet (use for body, hair and angles; the face comes from Image 1)':t==='臉孔參考'?'face reference, the identity to keep':'additional reference of the same person'}.`);
+  const cOff=useCouple()?1:0;
+  if(cOff)imgs.push(`Image ${c.refs.length+1}: a finished photo of this exact couple together. This is the master reference: keep both faces, their hair, their height difference and the bag exactly as in this photo. Only clothes, place and pose change.`);
+  bags.forEach((_,i)=>imgs.push(`Image ${c.refs.length+cOff+i+1}: ${i===0?'product photo of the whole leather bag':'close-up detail photo of the same bag (hardware, strap, leather)'}.`));
+  const rules=RULES.replace('@@CANDID@@',k.mode==='daily'?CANDID:NOCANDID);
+  return [
+    'Reference images in order:\n'+imgs.join('\n'),
+    rules,
+    c.base,
+    bags.length&&$('#bagDetail').value.trim()?'Bag details (must match exactly):\n'+$('#bagDetail').value.trim():'',
+    bags.length?sizeLine(true):'',
+    `Outfit: ${outfit||c.outfits[oi][1]}`,
+    `Scene: ${c.scenes[si][1]}.`,
+    k.mode==='daily'&&!c.scenes[si][1].includes('studio')?PHONE:'',
+    FRAMES[$('#frame').value]||'',
+    ANGLES[$('#angle').value==='mix'?['eye','low','high','side','back','over'][Math.floor(Math.random()*6)]:$('#angle').value]||'',
+    (FRAMES[$('#frame').value]&&['noface','hand'].includes($('#frame').value))?'':(GAZE[$('#gaze').value==='mix'?(Math.random()<.3?'cam':'away'):$('#gaze').value]),
+    pose?`This photo: ${pose}`:'',
+    $('#real').checked?(k.mode==='daily'?REAL_DAILY:REAL_EDIT):'',
+    k.who==='c'?'Keep both faces exactly as in their reference images.':'Keep the same face as the reference image.'
+  ].filter(Boolean).join('\n\n');
+}
+
+function sizeLine(withPeople){
+  const m=($('#bagSize').value||'').match(/(\d+(?:\.\d+)?)\D+(\d+(?:\.\d+)?)\D+(\d+(?:\.\d+)?)/); if(!m)return '';
+  const [w,h,d]=[m[1],m[2],m[3]];
+  let s=`Bag real size: ${w} cm wide, ${h} cm tall, ${d} cm deep. Keep this exact real-world scale in every image.`;
+  if(withPeople)s+=` For reference, the man is 185 cm and the woman is 170 cm: the bag's width is roughly the length of an adult forearm from elbow to fingertips, and its height is about the length of a hand. It is a medium crossbody bag: never draw it as large as a travel duffel or gym bag, and never as small as a mini bag. When worn crossbody, it sits at hip level.`;
+  return s;
+}
+function b64(d){return d.split(',')[1]}
+async function callGemini(prompt){
+  const c=cfg(), parts=[{text:prompt}];
+  c.refs.forEach(([id])=>parts.push({inline_data:{mime_type:'image/jpeg',data:b64(REF[id])}}));
+  if(useCouple())parts.push({inline_data:{mime_type:'image/jpeg',data:b64(coupleRef)}});
+  bags.forEach(b=>parts.push({inline_data:{mime_type:'image/jpeg',data:b64(b)}}));
+  const imageConfig={aspectRatio:$('#ratio').value}; if($('#size').value)imageConfig.imageSize=$('#size').value;
+  if(cur().who==='p')imageConfig.aspectRatio=$('#ratio').value;
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelId()}:generateContent`,{
+    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':$('#key').value.trim()},
+    body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseModalities:['TEXT','IMAGE'],imageConfig}})
+  });
+  const j=await r.json();
+  if(!r.ok)throw new Error(j.error?.message||('HTTP '+r.status));
+  const ps=j.candidates?.[0]?.content?.parts||[];
+  const im=ps.find(p=>p.inlineData||p.inline_data);
+  if(!im){const why=j.candidates?.[0]?.finishReason||j.promptFeedback?.blockReason||'';throw new Error('沒有回傳圖片 '+why+' '+(ps.find(p=>p.text)?.text||'').slice(0,120))}
+  const d=im.inlineData||im.inline_data;
+  return `data:${d.mimeType||d.mime_type||'image/png'};base64,${d.data}`;
+}
+
+$('#go').onclick=async()=>{
+  if(!$('#key').value.trim())return alert('先在右上角貼上 API 金鑰');
+  const list=jobs(); if(!list.length)return alert('至少勾一套穿搭和一個場景');
+  if(list.length>6&&!confirm(`這次會生成 ${list.length} 張，確定嗎？`))return;
+  const k=cur(), c=cfg(), tag=k.who==='p'?'P':({m:'M',f:'F',c:'C'})[k.who]+(k.mode==='daily'?'D':'E');
+  if(k.who==='p'&&!bags.length)return alert('商品模式要先上傳包的實拍照');
+  stopFlag=false; $('#go').disabled=true; $('#stop').disabled=false;
+  const start=results.length;
+  const cards=list.map(jb=>{
+    const el=document.createElement('div');el.className='card';
+    el.innerHTML=`<div class="img"><div><div class="spin"></div>等待中</div></div><div class="meta"><span>${jb.outfitZh||c.outfits[jb.oi][0]}<br>${c.scenes[jb.si][0]}</span></div>`;
+    const x=document.createElement('button');x.className='del';x.title='刪除這張';x.textContent='✕';
+    x.onclick=()=>{if(el.dataset.busy==='1')return alert('這張還在生成，等它跑完再刪');results=results.filter(r=>r.el!==el);el.remove();$('#dlAll').disabled=!results.length;$('#dlAll').textContent=`全部下載（${results.length}）`};
+    el.append(x);el.dataset.busy='1';
+    $('#grid').prepend(el);return el;
+  });
+  let done=0, fail=0, idx=0;
+  const worker=async()=>{
+    while(idx<list.length&&!stopFlag){
+      const i=idx++, jb=list[i], el=cards[i];
+      el.querySelector('.img').innerHTML='<div><div class="spin"></div>生成中…</div>';
+      try{
+        const url=await callGemini(buildPrompt(jb));
+        const name=`SANSMARK_${tag}_O${jb.oi+1}_S${jb.si+1}_${Date.now()%100000}_${jb.n+1}.png`;
+        results.push({url,name,el});
+        el.querySelector('.img').outerHTML=`<img src="${url}" alt="">`;
+        el.querySelector('img').onclick=()=>{$('#lbImg').src=url;$('#lb').style.display='flex'};
+        const b=document.createElement('button');b.textContent='下載';b.onclick=()=>dl(url,name);el.querySelector('.meta').append(b);
+        done++;
+      }catch(err){fail++;el.querySelector('.img').innerHTML=`<div class="err">失敗：${err.message}</div>`}
+      el.dataset.busy='0';
+      $('#status').textContent=`完成 ${done}／${list.length}${fail?`，失敗 ${fail}`:''}`;
+    }
+  };
+  await Promise.all([worker(),worker()]);
+  try{const L=lastUsed();const j=list[list.length-1];L[k.who+k.mode]={o:j.oi,s:j.si};localStorage.setItem('sm_last',JSON.stringify(L))}catch(e){}
+  cards.forEach(c=>c.dataset.busy='0');$('#go').disabled=false;$('#stop').disabled=true;$('#dlAll').disabled=!results.length;$('#dlAll').textContent=`全部下載（${results.length}）`;
+  $('#status').textContent=`這批完成 ${done} 張${fail?`，失敗 ${fail} 張`:''}${stopFlag?'（已停止）':''}。點圖可放大。`;
+};
+$('#stop').onclick=()=>{stopFlag=true;$('#status').textContent='跑完手上這張就停…'};
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
+$('#dlAll').onclick=()=>results.forEach((r,i)=>setTimeout(()=>dl(r.url,r.name),i*300));
+$('#lb').onclick=()=>$('#lb').style.display='none';
+$('#poseCustom').oninput=summary;$('#pose').onchange=summary;
+render();
+</script>
+</body>
+</html>
