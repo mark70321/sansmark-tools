@@ -99,11 +99,14 @@ details pre{white-space:pre-wrap;font-size:12px;background:#fff;border:1px solid
     <input type="file" id="coupleFile" accept="image/*" style="margin-top:6px">
     <div class="bags" id="coupleShow"></div>
   </div>
-  <h2 id="hBag">包的實拍照（最多 5 張：全身＋細節特寫，不放就不背包）</h2>
+  <h2 id="hBag">包款</h2>
+  <label class="note" style="display:block;margin-bottom:8px">從包款庫選（照片、細節、尺寸會自動帶入）<br>
+  <select id="bagLib" style="width:100%"><option value="">自己上傳／手動填</option></select></label>
+  <div class="note">包的實拍照（最多 5 張：第 1 張全身，其他細節特寫；不放就不背包）</div>
   <input type="file" id="bagFile" accept="image/*" multiple>
   <div class="bags" id="bags"></div>
-  <label class="note" style="display:block;margin-top:10px">包款細節（英文，會自動存起來，下次打開還在）<br>
-  <textarea id="bagDetail" placeholder="例如：Black pebbled leather... 留空就只靠照片"></textarea></label>
+  <label class="note" style="display:block;margin-top:10px">包款細節（中文就可以，會自動存起來，下次打開還在）<br>
+  <textarea id="bagDetail" placeholder="例如：黑色頭層牛皮、銀色拉鍊、正面黑色快拆扣……留空就只靠照片"></textarea></label>
   <label class="note" style="display:block;margin-top:8px">包的尺寸（公分：寬×高×厚，會自動存起來，用來鎖住包和人的比例）<br>
   <input id="bagSize" style="width:100%" placeholder="例如 36x17x13"></label>
 
@@ -515,6 +518,26 @@ $('#coupleFile').onchange=async e=>{
   try{localStorage.setItem('sm_coupleref',coupleRef)}catch(err){alert('瀏覽器空間不足，這次可以用，但下次要重放')}
   drawCouple(); summary();
 };
+let BAGLIB=[];
+async function applyBag(id){
+  const b=BAGLIB.find(x=>x.id===id); if(!b)return;
+  $('#bagDetail').value=b.detail||''; $('#bagSize').value=b.size||'';
+  try{localStorage.setItem('sm_bagdetail',$('#bagDetail').value);localStorage.setItem('sm_bagsize',$('#bagSize').value)}catch(e){}
+  $('#bags').innerHTML='<span class="note">載入包照中…</span>';
+  try{
+    bags=await Promise.all((b.photos||[]).slice(0,5).map(async u=>{const bl=await (await fetch(u)).blob();return shrink(new File([bl],u.split('/').pop(),{type:bl.type||'image/jpeg'}))}));
+  }catch(e){bags=[];alert('包照載入失敗，請重新整理再試')}
+  drawBags(); summary();
+}
+(async()=>{
+  try{const r=await fetch('bags.json',{cache:'no-cache'});if(r.ok)BAGLIB=await r.json()}catch(e){BAGLIB=[]}
+  if(!BAGLIB.length)return;
+  $('#bagLib').innerHTML='<option value="">自己上傳／手動填</option>'+BAGLIB.map(b=>`<option value="${b.id}">${b.name}</option>`).join('');
+  let last=null;try{last=localStorage.getItem('sm_baglib')}catch(e){}
+  const pick=last===null?BAGLIB[0].id:last;
+  if(pick&&BAGLIB.find(b=>b.id===pick)){$('#bagLib').value=pick;applyBag(pick)}
+})();
+$('#bagLib').onchange=()=>{const v=$('#bagLib').value;try{localStorage.setItem('sm_baglib',v)}catch(e){};if(v)applyBag(v)};
 $('#bagFile').onchange=async e=>{
   const room=5-bags.length;
   const picked=[...e.target.files];
