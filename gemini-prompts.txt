@@ -1,4 +1,5 @@
-SANSMARK Gemini 定調指令（2026-12-18 版）
+SANSMARK Gemini 定調指令（2026-12-19 版）
+女模臉孔參考請用 f_face_v3（閉嘴淺笑、冷白皮、八字瀏海）
 每次都開新對話，依序上傳三張圖：1 模特臉孔參考　2 包整體照　3 扣環細節照
 整段複製貼上，不要拼接。
 
@@ -12,11 +13,11 @@ Image 3: close-up detail of the same bag's buckle and hardware.
 
 A real smartphone photo, framed from the top of her head to mid-thigh, of a young woman walking with purpose down a quiet Taipei side street in the late afternoon, wearing the leather bag from Image 2 crossbody at hip level. She is placed slightly off-center to the left, the bag clearly visible and sharp.
 
-Model: the exact same woman as Image 1, with a small, slim oval face (not wide, not long) and model proportions about 7.5 to 8 heads tall. Age 26, 170 cm, tall and slender, very fair cool-toned East Asian skin. Long black hair, sleek and glossy, one side tucked behind her ear.
-Aura: a confident, independent city woman. Calm, self-assured and a little aloof, someone who knows exactly where she is going. Not tired, not shy, not cute.
-Expression: clear focused eyes looking ahead past the camera, chin slightly lifted, lips relaxed with a faint hint of a smile at one corner.
+Model: the exact same woman as Image 1, face exactly as in Image 1, model proportions about 7.5 to 8 heads tall. Age 25, 170 cm, tall and slender, very fair cool-toned porcelain skin (冷白皮). Hair exactly as in Image 1: long cool dark-brown layered waves with airy curtain bangs (八字瀏海).
+Aura: a confident, independent city woman who is naturally warm and approachable, someone who knows exactly where she is going. Not aloof, not tired, not shy, not childish.
+Expression: bright clear eyes looking ahead past the camera, a natural easy smile, relaxed and confident.
 Posture: shoulders back and open, long stride mid-step, one hand lightly holding the bag strap.
-Makeup: clean, fresh skin with defined natural brows, subtle eyeliner at the outer corners, soft contour, a muted rose-brown lip.
+Makeup: fresh and polished: soft natural brows, thin brown eyeliner slightly extended, light mascara, soft blush high on the cheeks, a muted rose lip.
 
 Outfit: a tailored oat-beige trench coat worn open over a fitted black knit top, high-waisted straight charcoal trousers, black leather loafers. Minimal and sharp. No logos, no text.
 
@@ -38,7 +39,7 @@ Realism (most important, keep her beauty but put realism first):
 - Smartphone image quality: slight hand shake, visible phone noise, a touch of softness; the background slightly less sharp than her.
 - Shot from about two meters away with the phone's 2x zoom, so there is no wide-angle distortion.
 
-Keep her identity from Image 1, with the slimmer face shape described above.
+Keep her face and hair exactly as in Image 1.
 
 
 ════════════════════════════════
@@ -52,9 +53,9 @@ Image 3: close-up detail of the same bag's buckle and hardware.
 A real smartphone photo, framed from the top of his head to mid-thigh, of a young man walking along a tree-lined sidewalk in Taipei's Da'an district in the late afternoon, wearing the leather bag from Image 2 crossbody, sitting high at his side near the hip, not hanging low in front. He is placed slightly off-center to the right, the bag clearly visible.
 
 Model: the exact same man as Image 1. Same face, Taiwanese facial proportions. Age 25, 185 cm, tall and slender with broad shoulders, fair East Asian skin. Thick black hair swept up and back, neatly styled with a few loose strands.
-Eyes: subtle natural tapered double eyelids (a narrow inner double eyelid crease), eyes bright and awake, outer corners level, not drooping. Brows natural and slightly lifted. Keep everything else about his face the same as Image 1.
+Eyes: his own eye shape exactly as in Image 1; do not add or change double eyelids. Sharp dark eyes with a calm, confident gaze, outer corners level. Brows relaxed and straight, never knitted, never sad.
 Aura: a gentle, tasteful boyfriend type. Relaxed and quietly confident, approachable, not an idol, not a fashion model posing.
-Expression: warm and at ease, a soft genuine smile, looking into the camera as if at the girlfriend taking the photo.
+Expression: a slight closed-mouth smile mostly at the corners of the mouth, eyes calm and slightly narrowed with quiet confidence, looking into the camera as if at the girlfriend taking the photo. Not a big grin.
 Posture: relaxed, mid-step, arms swinging naturally; one thumb lightly hooked on the bag strap, not gripping it.
 
 Outfit: a relaxed-fit charcoal fine-knit long-sleeve polo, untucked, sleeves pushed up slightly, straight-leg stone-grey trousers with a clean drape, dark suede loafers, a simple watch with a black leather strap. Effortless, not formal. No logos, no text.
@@ -79,4 +80,4 @@ Realism (keep him handsome but put realism first):
 - Smartphone image quality: slight hand shake, visible phone noise, a touch of softness overall.
 - Shot from about two meters away with the phone's 2x zoom, so there is no wide-angle distortion.
 
-Keep his identity from Image 1, with the eyes described above.
+Keep his face exactly as in Image 1.
