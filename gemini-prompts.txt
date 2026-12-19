@@ -32,7 +32,7 @@ Light and integration (very important):
 Realism (most important, keep her beauty but put realism first):
 - Looks like a real photo a friend took and posted on social media, not an ad, not AI-generated.
 - Skin not uniformly smooth: visible pores, fine facial hair, faint natural redness, soft natural shadows. No beauty filter, no plastic sheen.
-- Irises not enlarged, natural eye white and eyelid thickness. Very slight natural asymmetry in brows, eye corners and mouth corners.
+- Irises not enlarged, natural eye white and eyelid thickness. Keep the face exactly as in Image 1; realism must never change her identity.
 - Hair with natural flyaways and a few loose strands moving in the breeze.
 - Hands with correct fingers and natural joints.
 - Casual framing: slightly tilted, uneven margins, not perfectly centered.
@@ -72,7 +72,7 @@ Light and integration (very important):
 Realism (keep him handsome but put realism first):
 - Looks like a real photo a friend took and posted on social media, not an ad, not AI-generated.
 - Skin not uniformly smooth: visible pores, a faint shadow of facial hair on the jaw, slight natural unevenness in tone. No beauty filter, no plastic sheen.
-- Very slight natural asymmetry in brows and mouth corners.
+- Keep the face exactly as in Image 1; realism must never change his identity.
 - Hair with a few loose strands moving slightly.
 - Knit fabric with real texture and small natural wrinkles.
 - Hands with correct fingers and natural joints; his swinging hand slightly motion-blurred.
