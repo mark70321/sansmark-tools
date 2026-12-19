@@ -207,7 +207,7 @@ const NOCANDID = "Avoid glossy, airbrushed, CGI or overly sharp look.";
 const REAL_DAILY = `Realism (most important, keep the model-level beauty but put realism and everyday life first):
 - Make it look like a real photo of a real person that could be posted on social media, not an advertising model shot and not AI-generated.
 - Skin is not uniformly smooth: keep pores, fine facial hair, faint natural redness and soft natural shadows. No beauty filter, no CGI sheen, no plastic gloss. Keep her light makeup subtle and realistic.
-- Face: realistic, balanced bone structure and feature placement. Irises not enlarged, natural amount of eye white, natural eyelid thickness. Very slight natural left-right asymmetry in brows, eye corners and mouth corners; never perfectly symmetrical.
+- Face: realistic, balanced bone structure and feature placement. Irises not enlarged, natural amount of eye white, natural eyelid thickness. Never perfectly symmetrical, but keep the face exactly as in the reference; realism must never change her or his identity.
 - Expression: relaxed, only the corners of the mouth and eyes move slightly; no posed smile. Gaze slightly away from the lens, not a straight stare.
 - Hair is not perfectly even: natural flyaways, a few lifted strands, uneven clumps.
 - Hands and fingers: correct count, joints, length and natural overlaps.
@@ -217,7 +217,7 @@ const REAL_DAILY = `Realism (most important, keep the model-level beauty but put
 - Smartphone image quality: slight hand shake, phone-typical noise and a touch of roughness in resolution.
 - Light and integration: exposure is set for the scene, not for the person; the person is not brighter or cleaner than the surroundings and is not lit like a studio. Outdoors, prefer the sun behind or beside them, with irregular shadows and light patches falling on them and the ground in the same way.
 - Edges are never a clean cut-out: soft transition where the outline meets the background, a slight backlight halo on hair and shoulders, the same color temperature on the person as on the scene, the background a little less sharp than them, not a composited look. Out-of-focus foreground elements may partly overlap a frame edge.`;
-const REAL_EDIT = `Realism: skin keeps visible pores, fine facial hair and natural tonal variation, no airbrushing or CGI sheen. Realistic, balanced facial structure with very slight natural asymmetry; irises not enlarged, natural eye white and eyelid thickness. Hair with a few natural flyaways. Hands with correct fingers and joints. Polished but clearly a real photo of a real person. Same light and color temperature on the person as on the setting, soft natural edges, never a cut-out or composited look.`;
+const REAL_EDIT = `Realism: skin keeps visible pores, fine facial hair and natural tonal variation, no airbrushing or CGI sheen. Realistic facial structure exactly as in the reference; irises not enlarged, natural eye white and eyelid thickness. Hair with a few natural flyaways. Hands with correct fingers and joints. Polished but clearly a real photo of a real person. Same light and color temperature on the person as on the setting, soft natural edges, never a cut-out or composited look.`;
 const FRAMES={
  half:"Framing: from the top of the head to mid-thigh, legs cut off below mid-thigh; the bag large, clearly visible and sharp. Placed slightly off-center. Shot from about two meters away with the phone's 2x zoom, so there is no wide-angle distortion.",
  full:"Framing: full body head to toe, placed slightly off-center, shot from a few meters away with a 2x zoom so there is no wide-angle distortion.",
@@ -355,7 +355,7 @@ Bag: only the leather bag from the uploaded product photo. If no product photo i
  },
  f:{
   daily:{
-   refs:[["f_edit","主要參考","the main reference: this exact woman's face, hair, skin and figure are the identity to keep"],["f_face","臉部特寫","a close-up of the same woman's face"],["f_sheet","三視圖","character reference sheet of the same woman, for body proportions, hair and angles"]],
+   refs:[["f_edit","主要參考","the main reference: this exact woman's face, hair, skin and figure are the identity to keep"],["f_face","臉部特寫","a close-up of the same woman's face"],["f_sheet","三視圖","character sheet of the same woman: use it only for body proportions and side or back angles; her face always comes from Image 1"]],
    base:`Model: the exact same woman as the uploaded face reference image, the same person in every photo. Model proportions about 7.5 to 8 heads tall. Age 25, 170 cm, tall and slender.
 Hair exactly as in the reference: long cool dark-brown layered waves with airy curtain bangs (八字瀏海) over her forehead.
 Skin: very fair, cool-toned East Asian skin (冷白皮), as fair as in the reference. Do not let warm indoor or street light turn her skin yellow or tan.
@@ -379,7 +379,7 @@ Bag: only the leather bag from the uploaded product photo. If no product photo i
     ["【年輕】米白短版T＋炭灰降落傘褲＋球鞋","Fitted cream baby tee, charcoal parachute pants cinched at the ankle, chunky white sneakers."],
     ["【年輕】燕麥短版飛行外套＋白T＋黑直筒褲","Short oat bomber jacket over a white T-shirt, straight black jeans, black ballet flats."],
     ["【年輕】超大白襯衫＋丹寧短裙＋長襪","Oversized crisp white shirt with sleeves pushed up, light-wash denim mini skirt, ankle socks and canvas sneakers."],
-    ["【年輕】條紋長袖T＋吊帶寬褲","Navy-and-cream striped long-sleeve tee under stone-grey wide overalls, white sneakers, hair in a loose low ponytail."],
+    ["【年輕】條紋長袖T＋吊帶寬褲","Navy-and-cream striped long-sleeve tee under stone-grey wide overalls, white sneakers."],
     ["【露膚】黑緞細肩帶＋肩披西裝外套＋淺色牛仔","A black satin slip camisole with an oversized charcoal blazer draped over her shoulders, light straight-leg jeans, black mules. Tasteful and elegant."],
     ["【露膚】一字肩針織＋高腰西裝短褲＋樂福","A fitted cream off-shoulder knit top showing her collarbones, high-waisted oat tailored shorts, black loafers. Tasteful and elegant."],
     ["【露膚】短版開襟露腰＋低腰寬褲","A cropped fitted oat cardigan buttoned up showing a little of her waist, low-rise charcoal wide trousers, white sneakers. Tasteful and elegant."],
@@ -388,7 +388,7 @@ Bag: only the leather bag from the uploaded product photo. If no product photo i
    poses:["She carries the bag on her shoulder, arm relaxed, standing slightly turned.","She holds the bag in front of her with both hands, looking down at it.","She wears the bag crossbody, walking naturally.","Close-up of her hand resting on the bag, showing the leather texture."]
   },
   edit:{
-   refs:[["f_edit","主要參考","the main reference: this exact woman's face, hair, skin and figure are the identity to keep"],["f_face","臉部特寫","a close-up of the same woman's face"],["f_sheet","三視圖","character reference sheet of the same woman, for body proportions, hair and angles"]],
+   refs:[["f_edit","主要參考","the main reference: this exact woman's face, hair, skin and figure are the identity to keep"],["f_face","臉部特寫","a close-up of the same woman's face"],["f_sheet","三視圖","character sheet of the same woman: use it only for body proportions and side or back angles; her face always comes from Image 1"]],
    base:`Model: the exact same woman as the uploaded face reference image. Same identity in every photo, face exactly as in the face reference (not the editorial reference). Age 25. Only her expression, outfit and setting change.
 Tall and slender, 170 cm, elegant posture.
 Skin: very fair, cool-toned East Asian skin (冷白皮), as fair as or fairer than in the reference. Keep her skin neutral and cool even though the scene has warm tones; do not let the warm light turn her skin yellow or tan. Keep her clearly East Asian features.
@@ -430,20 +430,20 @@ const STYLES={
    [["","",1],["細黑皮帶","a slim black leather belt"],["雙圈細黑皮帶","two slim black leather belts wrapped at the waist"]],
    [["芭蕾平底鞋","black ballet flats"],["樂福鞋","dark leather loafers"],["露跟低跟鞋","low slingback heels"]],
    [["金色細項鍊","a fine gold pendant necklace"],["珍珠耳環","pearl earrings"],["金色細項鍊＋小耳環","a fine gold necklace and small gold studs"]]],
-   hair:[["","",1],["深棕大波浪","long deep-brown hair with soft loose waves"],["低盤髮","black hair in a loose low bun with face-framing strands"]]},
+   },
   young:{name:"年輕休閒",pools:[
    [["短版開襟當上衣","a cropped oat cardigan buttoned up as a top"],["灰帽T","an oversized heather-grey hoodie"],["米白短版T","a fitted cream baby tee"],["超大白襯衫","an oversized white shirt, sleeves pushed up"],["條紋長袖T","a navy-and-cream striped long-sleeve tee"]],
    [["淺色寬褲牛仔","light-wash wide-leg jeans"],["黑色百褶短裙","a black pleated mini skirt"],["降落傘褲","charcoal parachute pants"],["丹寧短裙","a light-wash denim mini skirt"],["黑直筒褲","straight black jeans"]],
    [["","",3],["燕麥短版飛行外套","a short oat bomber jacket"],["丹寧外套","a light denim jacket"]],
    [["白球鞋","clean white sneakers"],["樂福鞋＋白襪","black loafers with white crew socks"],["帆布鞋","canvas sneakers"],["芭蕾平底鞋","black ballet flats"]]],
-   hair:[["","",2],["低馬尾","hair in a loose low ponytail"],["半紮髮","hair half-up with a small clip"]]},
+   },
   skin:{name:"露膚輕熟",note:"Tasteful and stylish, fashion-magazine level, confident and elegant, never vulgar.",pools:[
    [["黑色緞面細肩帶","a black satin slip camisole"],["一字肩針織","a fitted off-shoulder knit top showing her collarbones and shoulders"],["短版開襟露腰","a cropped fitted cardigan buttoned up, showing a little of her waist"],["掛脖針織","a halter-neck knit top baring her shoulders"],["方領合身上衣","a fitted square-neck top"],["露背黑針織","a black knit top with an open back"],["單肩上衣","a one-shoulder fitted top"],["無袖高領","a sleeveless fitted turtleneck baring her arms"]],
    [["高腰短裙","a high-waisted tailored mini skirt"],["側開衩緞面裙","a satin slip midi skirt with a side slit"],["西裝短褲","high-waisted tailored shorts"],["低腰寬褲","low-rise wide trousers"],["黑色合身中長裙","a fitted black knit midi skirt"],["淺色直筒牛仔","light straight-leg jeans"]],
    [["","",3],["肩披西裝外套","an oversized blazer draped over her shoulders"],["滑落肩開襟","a loose cardigan slipping off one shoulder"]],
    [["細帶涼跟鞋","strappy black heeled sandals"],["穆勒鞋","black leather mules"],["尖頭平底鞋","pointed flats"],["樂福鞋","black loafers"]],
    [["","",1],["金色細鍊","a fine gold chain necklace"],["金色圈耳環","gold hoop earrings"]]],
-   hair:[["","",2],["深棕大波浪","long deep-brown hair with soft loose waves"],["濕髮感塞耳","sleek hair tucked behind one ear"]]}
+   }
  },
  m:{
   sharp:{name:"俐落城市",pools:[
