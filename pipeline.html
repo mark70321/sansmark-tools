@@ -215,6 +215,7 @@ const REAL_DAILY = `Realism (most important, keep the model-level beauty but put
 - Lighting only from available window light and existing light at the location.
 - Framing not too perfect: slightly tilted, uneven margins, like someone snapped it casually.
 - Smartphone image quality: slight hand shake, phone-typical noise and a touch of roughness in resolution.
+- Background discipline: keep the background simple and softly out of focus. Shop signs, house numbers and license plates stay blurred and unreadable (no fake text). Any cars or scooters are ordinary, correctly shaped and in the distance. Few or no other people, never repeated look-alike passers-by.
 - Light and integration: exposure is set for the scene, not for the person; the person is not brighter or cleaner than the surroundings and is not lit like a studio. Outdoors, prefer the sun behind or beside them, with irregular shadows and light patches falling on them and the ground in the same way.
 - Edges are never a clean cut-out: soft transition where the outline meets the background, a slight backlight halo on hair and shoulders, the same color temperature on the person as on the scene, the background a little less sharp than them, not a composited look. Out-of-focus foreground elements may partly overlap a frame edge.`;
 const REAL_EDIT = `Realism: skin keeps visible pores, fine facial hair and natural tonal variation, no airbrushing or CGI sheen. Realistic facial structure exactly as in the reference; irises not enlarged, natural eye white and eyelid thickness. Hair with a few natural flyaways. Hands with correct fingers and joints. Polished but clearly a real photo of a real person. Same light and color temperature on the person as on the setting, soft natural edges, never a cut-out or composited look.`;
@@ -262,7 +263,7 @@ const M = {
     ["【年輕】他：灰帽T＋工裝褲｜她：短版燕麥開襟＋寬褲牛仔","He wears an oversized heather-grey hoodie with loose charcoal cargo trousers and chunky white sneakers. She wears a cropped oat knit cardigan buttoned as a top with light-wash wide-leg jeans and white sneakers."],
     ["【年輕】他：燕麥教練外套＋黑T｜她：燕麥飛行外套＋白T＋黑褲","He wears an oat coach jacket over a black T-shirt with wide black trousers. She wears a short oat bomber jacket over a white T-shirt with straight black jeans and ballet flats."],
     ["【年輕】他：條紋襯衫＋白T｜她：白襯衫＋丹寧短裙","He wears an open blue-and-white striped shirt over a white T-shirt with stone chino shorts and white sneakers. She wears an oversized crisp white shirt with a light-wash denim mini skirt and canvas sneakers."]],
-   scenes:[["台北安靜巷弄","a quiet Taipei alley"],["咖啡廳窗邊","a cafe table by the window"],["等紅綠燈的斑馬線","waiting at a Taipei crosswalk"],["傍晚河濱步道","a riverside path at golden hour"],["書店走道","a bookstore aisle"],["公園長椅","a park bench under trees"],["捷運月台","a metro platform"],["商品頁燕麥背景","a plain warm oat-beige studio wall (#EDE7DC), product-page shot"]],
+   scenes:[["台北安靜巷弄","a quiet Taipei alley"],["咖啡廳窗邊","a cafe table by the window"],["過馬路的斑馬線","crossing a wide, clean zebra crossing in Taipei, the street behind softly out of focus"],["傍晚河濱步道","a riverside path at golden hour"],["書店走道","a bookstore aisle"],["公園長椅","a park bench under trees"],["捷運月台","a metro platform"],["商品頁燕麥背景","a plain warm oat-beige studio wall (#EDE7DC), product-page shot"]],
    poses:[
     "He wears the bag crossbody; she holds his arm and glances down at the bag, smiling.",
     "She wears the bag on her shoulder while he stands beside her, looking at her with a small smile. The same bag clearly suits her too.",
@@ -330,7 +331,7 @@ Bag: only the leather bag from the uploaded product photo. If no product photo i
     ["【年輕】燕麥教練外套＋黑T＋黑寬褲","Oat coach jacket over a black T-shirt, wide black trousers, black leather sneakers."],
     ["【年輕】超大條紋襯衫＋白T＋卡其短褲","Oversized blue-and-white striped shirt worn open over a white T-shirt, stone chino shorts, white sneakers and white socks."],
     ["【年輕】炭灰針織開襟＋白T＋直筒牛仔","Charcoal knit cardigan over a white T-shirt, straight mid-wash jeans, white sneakers."]],
-   scenes:[["台北安靜巷弄","a quiet Taipei alley"],["咖啡廳吧台","a cafe counter"],["等紅綠燈的斑馬線","waiting at a crosswalk"],["書店走道","a bookstore aisle"],["河濱步道","a riverside path"],["捷運月台","a metro platform"],["傍晚店門口","a shopfront at dusk"],["商品頁燕麥背景","a plain warm oat-beige studio wall (#EDE7DC), product-page shot"]],
+   scenes:[["台北安靜巷弄","a quiet Taipei alley"],["咖啡廳吧台","a cafe counter"],["過馬路的斑馬線","crossing a wide, clean zebra crossing in Taipei, the street behind him softly out of focus"],["書店走道","a bookstore aisle"],["河濱步道","a riverside path"],["捷運月台","a metro platform"],["傍晚店門口","a shopfront at dusk"],["商品頁燕麥背景","a plain warm oat-beige studio wall (#EDE7DC), product-page shot"]],
    poses:["He carries the bag on his right shoulder, one hand lightly holding the strap.","He wears the bag crossbody, walking naturally.","He wears the bag on one shoulder, the strap in one hand, mid-stride.","Close-up from chest to hip, focusing on the bag against his sweater."]
   },
   edit:{
@@ -384,7 +385,7 @@ Bag: only the leather bag from the uploaded product photo. If no product photo i
     ["【露膚】一字肩針織＋高腰西裝短褲＋樂福","A fitted cream off-shoulder knit top showing her collarbones, high-waisted oat tailored shorts, black loafers. Tasteful and elegant."],
     ["【露膚】短版開襟露腰＋低腰寬褲","A cropped fitted oat cardigan buttoned up showing a little of her waist, low-rise charcoal wide trousers, white sneakers. Tasteful and elegant."],
     ["【露膚】掛脖黑針織＋米白緞面開衩裙","A black halter-neck knit top baring her shoulders, a cream satin midi skirt with a side slit, strappy black sandals. Tasteful and elegant."]],
-   scenes:[["台北安靜巷弄","a quiet Taipei alley"],["窗邊咖啡桌","a cafe table by the window"],["花店門口","a flower stall"],["書店走道","a bookstore aisle"],["美術館大廳","a museum lobby"],["公園長椅","a park bench"],["麵包店排隊","a bakery queue"],["商品頁燕麥背景","a plain warm oat-beige studio wall (#EDE7DC), product-page shot"]],
+   scenes:[["過馬路的斑馬線","crossing a wide, clean zebra crossing in Taipei, the street behind her softly out of focus"],["台北安靜巷弄","a quiet Taipei alley"],["窗邊咖啡桌","a cafe table by the window"],["花店門口","a flower stall"],["書店走道","a bookstore aisle"],["美術館大廳","a museum lobby"],["公園長椅","a park bench"],["麵包店排隊","a bakery queue"],["商品頁燕麥背景","a plain warm oat-beige studio wall (#EDE7DC), product-page shot"]],
    poses:["She carries the bag on her shoulder, arm relaxed, standing slightly turned.","She holds the bag in front of her with both hands, looking down at it.","She wears the bag crossbody, walking naturally.","Close-up of her hand resting on the bag, showing the leather texture."]
   },
   edit:{
