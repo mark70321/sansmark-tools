@@ -135,6 +135,11 @@ details pre{white-space:pre-wrap;font-size:12px;background:#fff;border:1px solid
       <option value="over">隔著前景偷拍（隔著植物或玻璃）</option>
       <option value="mix">隨機</option>
     </select></label>
+    <label>背景虛化<br><select id="dof">
+      <option value="mid" selected>中（手機人像模式，推薦）</option>
+      <option value="strong">強（大光圈，背景很模糊）</option>
+      <option value="none">不虛化（背景清楚）</option>
+    </select></label>
     <label>視線<br><select id="gaze">
       <option value="away" selected>看旁邊（生活感）</option>
       <option value="cam">看鏡頭（像男/女友幫拍）</option>
@@ -233,6 +238,10 @@ const ANGLES={
  side:"Camera angle: from the side, walking alongside the subject at the same pace, capturing a side profile mid-stride; the bag on the side facing the camera.",
  back:"Camera angle: from slightly behind and to the side, following the subject; they glance back over the shoulder or keep walking away. The bag on the shoulder clearly visible from behind.",
  over:"Camera angle: shot through an out-of-focus foreground (leaves, a shop window reflection or a doorway edge), as if candidly captured from a little distance; the foreground softly frames part of the image."};
+const DOF={
+ mid:"Depth of field: like a smartphone portrait-mode photo or a 50mm lens at f/2: the person in sharp focus, the background softly blurred but still recognizable as the place. The blur falls off gradually with distance, natural and not fake; edges of hair and clothes stay soft and real, never a cut-out halo.",
+ strong:"Depth of field: like an 85mm lens at f/1.8: the person sharp, the background melts into soft, creamy blur with gentle light orbs; any signs, cars or passers-by become unrecognizable shapes. The blur falls off naturally with distance; hair and clothing edges stay soft and real, never a cut-out halo.",
+ none:"Depth of field: deep focus, the background reasonably clear, like an ordinary phone snapshot."};
 const GAZE={
  away:"Gaze for this photo (overrides any gaze described above): looking ahead or to the side past the camera, caught mid-moment, not posing.",
  cam:"Gaze for this photo (overrides any gaze described above): looking into the camera warmly and naturally, as if at the partner taking the photo, with a soft genuine smile; relaxed, not a posed model stare."};
@@ -506,7 +515,7 @@ function render(){
   summary();
 }
 document.querySelectorAll('[name=who],[name=mode]').forEach(r=>r.onchange=render);
-document.addEventListener('change',e=>{if(e.target.closest('#outfits,#scenes,#per,#model,#size,#howMany,#frame,#gaze,#angle,#real')){$('#perLbl').textContent=$('#howMany').value==='total'?'總張數':'每組張數';summary()}});
+document.addEventListener('change',e=>{if(e.target.closest('#outfits,#scenes,#per,#model,#size,#howMany,#frame,#gaze,#angle,#dof,#real')){$('#perLbl').textContent=$('#howMany').value==='total'?'總張數':'每組張數';summary()}});
 
 let coupleRef=null; try{coupleRef=localStorage.getItem('sm_coupleref')}catch(e){}
 function drawCouple(){
@@ -610,6 +619,7 @@ function buildPrompt({oi,si,outfit}){
     `Scene: ${c.scenes[si][1]}.`,
     k.mode==='daily'&&!c.scenes[si][1].includes('studio')?PHONE:'',
     FRAMES[$('#frame').value]||'',
+    DOF[$('#dof').value]||'',
     ANGLES[$('#angle').value==='mix'?['eye','low','high','side','back','over'][Math.floor(Math.random()*6)]:$('#angle').value]||'',
     (FRAMES[$('#frame').value]&&['noface','hand'].includes($('#frame').value))?'':(GAZE[$('#gaze').value==='mix'?(Math.random()<.3?'cam':'away'):$('#gaze').value]),
     pose?`This photo: ${pose}`:'',
