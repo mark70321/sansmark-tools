@@ -194,26 +194,26 @@ const REF = {
 };
 
 const RULES = `Editorial fashion photograph for a minimalist leather bag brand. Quiet luxury mood.
-Background: for product-page shots, a plain warm oat-beige studio wall (#EDE7DC), seamless, no props. For everyday or editorial shots, use the scene named below instead.
-Lighting: soft natural window light from the left. A gentle shadow on the far cheek and under the jaw, soft natural highlights on the nose bridge, cheekbones and lips, a small catchlight in the eyes. No harsh flash.
-Camera: 50mm lens, eye level, shallow depth of field, sharp focus on the bag.
-Color grading: muted, warm neutrals, low contrast, film-like.
-Wardrobe: plain clothes in charcoal, oat, cream or stone grey. No logos, no text, no patterns.
+Priority: the sections further below (scene, outfit, framing, depth of field, camera angle, gaze, realism) are the specific instructions for this photo; wherever they differ from these general defaults, follow them.
+Background: use the scene named below.
+Lighting default: soft natural light with gentle shadows and a small catchlight in the eyes. No harsh flash.
+Color grading: muted, natural neutrals, gentle contrast. Keep the model's skin cool and fair even when the scene is warm.
+Wardrobe: plain, well-fitted clothes. No logos, no text, no busy patterns.
 The bag must look exactly like the uploaded bag photo: same shape, proportions, leather color, stitching and hardware. Do not add any logo or text to the bag. Hardware keeps exactly the shapes and marks visible in the product photos and nothing more: never add letters, words, monograms, emblems or brand logos to any buckle, zipper pull or rivet. No hang tags, no labels, no price tags. Never invent top handles or any hardware that is not visible in the product photos, and never swap the hardware for a different style (for example a gold or brass belt buckle): the front buckle, its color and finish stay exactly as in the photos.
-No jewelry except a simple watch. No sunglasses.
-Shot on 35mm film, Kodak Portra 400, visible fine grain, slightly soft focus at the edges.
+Jewelry only when the outfit names it (a simple watch, small studs, a fine necklace). No sunglasses.
+@@FILM@@
 Real human skin: visible pores on the nose, cheeks and forehead, fine peach fuzz, faint natural redness, subtle texture under close inspection. Hair with flyaways. Fabric with wrinkles and lint.
 Natural photographic noise and fine film grain across the whole image, including on the skin. Not denoised, not smoothed, not retouched.
 @@CANDID@@ No influencer face, no beauty filter, no plastic or waxy skin, no exaggerated anime-like eyes, no perfect symmetry.
 These realism details must not change the model's face, which stays exactly as in the reference image.
-Vertical composition with generous empty space.`;
+Leave some breathing space around the subject.`;
 const CANDID = "Candid snapshot feel, slightly off-center framing, not a perfect symmetrical pose. Avoid glossy, airbrushed, CGI or overly sharp look.";
 const NOCANDID = "Avoid glossy, airbrushed, CGI or overly sharp look.";
 const REAL_DAILY = `Realism (most important, keep the model-level beauty but put realism and everyday life first):
 - Make it look like a real photo of a real person that could be posted on social media, not an advertising model shot and not AI-generated.
 - Skin is not uniformly smooth: keep pores, fine facial hair, faint natural redness and soft natural shadows. No beauty filter, no CGI sheen, no plastic gloss. Keep her light makeup subtle and realistic.
 - Face: realistic, balanced bone structure and feature placement. Irises not enlarged, natural amount of eye white, natural eyelid thickness. Never perfectly symmetrical, but keep the face exactly as in the reference; realism must never change her or his identity.
-- Expression: relaxed, only the corners of the mouth and eyes move slightly; no posed smile. Gaze slightly away from the lens, not a straight stare.
+- Expression: relaxed and natural, never a stiff posed smile; follow the expression and gaze described for the model and for this photo.
 - Hair is not perfectly even: natural flyaways, a few lifted strands, uneven clumps.
 - Hands and fingers: correct count, joints, length and natural overlaps.
 - Not posed for the camera: a moment caught in the middle of everyday life.
@@ -245,7 +245,7 @@ const DOF={
 const GAZE={
  away:"Gaze for this photo (overrides any gaze described above): looking ahead or to the side past the camera, caught mid-moment, not posing.",
  cam:"Gaze for this photo (overrides any gaze described above): looking into the camera warmly and naturally, as if at the partner taking the photo, with a soft genuine smile; relaxed, not a posed model stare."};
-const PHONE = "Camera for everyday shots (replaces the 35mm film look): a candid photo a friend took on a smartphone main camera, natural colors, slight imperfect framing, a little motion in the background, unedited.";
+const PHONE = "Camera for everyday shots: a candid photo a friend took on a smartphone main camera, natural colors, slight imperfect framing, a little motion in the background, unedited.";
 
 const STILL_BASE = `Still-life product photograph for a minimalist leather bag brand. Quiet luxury mood, like a page from a slow-living lifestyle magazine.
 The bag is the uploaded product photo. Treat it as a real object that must stay exactly the same: identical shape, proportions, size, leather color and grain, stitching, zippers, straps, buckles and every piece of hardware. Do not redesign, simplify, add or remove any part. Do not add any logo, text, emboss or engraving. Hardware keeps exactly the shapes and marks visible in the product photos and nothing more: never add letters, words, monograms, emblems or brand logos to any buckle, zipper pull or rivet. No hang tags, no labels, no price tags.
@@ -399,7 +399,7 @@ Bag: only the leather bag from the uploaded product photo. If no product photo i
   },
   edit:{
    refs:[["f_edit","主要參考","the main reference: this exact woman's face, hair, skin and figure are the identity to keep"],["f_face","臉部特寫","a close-up of the same woman's face"],["f_sheet","三視圖","character sheet of the same woman: use it only for body proportions and side or back angles; her face always comes from Image 1"]],
-   base:`Model: the exact same woman as the uploaded face reference image. Same identity in every photo, face exactly as in the face reference (not the editorial reference). Age 25. Only her expression, outfit and setting change.
+   base:`Model: the exact same woman as the uploaded face reference image. Same identity in every photo, face exactly as in Image 1. Age 25. Only her expression, outfit and setting change.
 Tall and slender, 170 cm, elegant posture.
 Skin: very fair, cool-toned East Asian skin (冷白皮), as fair as or fairer than in the reference. Keep her skin neutral and cool even though the scene has warm tones; do not let the warm light turn her skin yellow or tan. Keep her clearly East Asian features.
 Expression: calm and confident with a soft, self-assured closed-lip smile; poised, not cold.
@@ -608,7 +608,7 @@ function buildPrompt({oi,si,outfit}){
   const cOff=useCouple()?1:0;
   if(cOff)imgs.push(`Image ${c.refs.length+1}: a finished photo of this exact couple together. This is the master reference: keep both faces, their hair, their height difference and the bag exactly as in this photo. Only clothes, place and pose change.`);
   bags.forEach((_,i)=>imgs.push(`Image ${c.refs.length+cOff+i+1}: ${i===0?'product photo of the whole leather bag':'close-up detail photo of the same bag (hardware, strap, leather)'}.`));
-  const rules=RULES.replace('@@CANDID@@',k.mode==='daily'?CANDID:NOCANDID);
+  const rules=RULES.replace('@@CANDID@@',k.mode==='daily'?CANDID:NOCANDID).replace('@@FILM@@\n',k.mode==='daily'?'':'Film look: shot on 35mm film, Kodak Portra 400, visible fine grain, slightly soft focus at the edges.\n');
   return [
     'Reference images in order:\n'+imgs.join('\n'),
     rules,
