@@ -197,7 +197,7 @@ const RULES = `Editorial fashion photograph for a minimalist leather bag brand. 
 Priority: the sections further below (scene, outfit, framing, depth of field, camera angle, gaze, realism) are the specific instructions for this photo; wherever they differ from these general defaults, follow them.
 Background: use the scene named below.
 Lighting default: soft natural light with gentle shadows and a small catchlight in the eyes. No harsh flash.
-Color grading: muted, natural neutrals, gentle contrast. Keep the model's skin cool and fair even when the scene is warm.
+Color grading: muted, natural neutrals, gentle contrast. Skin follows the light and color temperature of the scene, matching the clothes and background.
 Wardrobe: plain, well-fitted clothes. No logos, no text, no busy patterns.
 The bag must look exactly like the uploaded bag photo: same shape, proportions, leather color, stitching and hardware. Do not add any logo or text to the bag. Hardware keeps exactly the shapes and marks visible in the product photos and nothing more: never add letters, words, monograms, emblems or brand logos to any buckle, zipper pull or rivet. No hang tags, no labels, no price tags. Never invent top handles or any hardware that is not visible in the product photos, and never swap the hardware for a different style (for example a gold or brass belt buckle): the front buckle, its color and finish stay exactly as in the photos.
 Jewelry only when the outfit names it (a simple watch, small studs, a fine necklace). No sunglasses.
@@ -256,13 +256,13 @@ Props stay small and secondary, plain and unbranded, no readable text anywhere. 
 Camera: 50mm or 85mm lens, shallow depth of field, sharp focus on the bag, generous empty space.`;
 
 const COUPLE_ID = `The man: the exact same man as Image 1 (face reference). Same face, Taiwanese facial proportions, age 25, 185 cm, tall and slender with broad shoulders, fair East Asian skin, his own sharp eye shape from the reference with a calm, confident gaze, thick black hair swept up and back with a few loose strands. A gentle, tasteful boyfriend. Do not change his identity.
-The woman: the exact same woman as the woman's face reference. Same identity as her face reference, age 25, 170 cm, very fair cool-toned East Asian skin (冷白皮), long cool dark-brown layered waves with airy curtain bangs, fresh polished makeup with a muted rose lip. A confident, independent, warm and approachable city woman with an easy smile.
+The woman: the exact same woman as the woman's face reference. Same identity as her face reference, age 27, 170 cm, slim soft oval face with slim cheeks, small mouth, healthy fair skin with a cool undertone that follows the light of the scene, long dark-brown hair with light airy see-through bangs, almost no makeup, muted dusty-rose lips. Do not widen or round her face. When she smiles, the mouth stays small and is never stretched. A confident, independent, warm and approachable city woman with an easy smile.
 They are a young couple, about 15 cm height difference, natural and at ease with each other: real affection shown through small gestures, not posed wedding-photo style, not cheesy. Both faces must stay exactly as in their references even though they are in the same frame; never blend their features.
 Bag: only the leather bag from the uploaded product photos, unless this photo says they each carry an identical one. No other bags.`;
 const M = {
  c:{
   daily:{
-   refs:[["m_face","男模臉孔","the man's face reference (identity to keep)"],["m_daily","男模日常","another reference of the same man"],["f_edit","女模主要參考","the main reference of the woman: her face, hair, skin and figure are the identity to keep"],["f_face","女模臉部特寫","a close-up of the same woman's face"]],
+   refs:[["m_face","男模臉孔","the man's face reference (identity to keep)"],["m_daily","男模日常","another reference of the same man"],["f_edit","女模正面主臉","the main reference of the woman, front view: her identity, face width and features always come from this photo"],["f_face","女模臉部四角度","face angle sheet of the same woman (two three-quarter views, one side profile, one smile): use the panel closest to the angle in this photo. Never output a grid"]],
    base:COUPLE_ID+`\nCandid everyday moment, as if a friend snapped it on the street.`,
    outfits:[
     ["他：炭灰針織＋米白寬褲｜她：燕麥開襟＋白上衣＋炭灰寬褲","He wears a loose charcoal knit sweater with wide cream trousers and white canvas sneakers. She wears an oat oversized knit cardigan over a white top, charcoal wide-leg trousers and leather loafers."],
@@ -282,7 +282,7 @@ const M = {
     "They sit side by side on a bench with the bag resting between them, talking and laughing."]
   },
   edit:{
-   refs:[["m_face","男模臉孔","the man's face reference (identity to keep)"],["f_edit","女模主要參考","the main reference of the woman: her face, hair, skin and figure are the identity to keep"],["f_face","女模臉部特寫","a close-up of the same woman's face"]],
+   refs:[["m_face","男模臉孔","the man's face reference (identity to keep)"],["f_edit","女模正面主臉","the main reference of the woman, front view: her identity, face width and features always come from this photo"],["f_face","女模臉部四角度","face angle sheet of the same woman (two three-quarter views, one side profile, one smile): use the panel closest to the angle in this photo. Never output a grid"]],
    base:COUPLE_ID+`\nOld money editorial for a quiet luxury brand: calm, cool expressions, relaxed confident postures, magazine-cover mood. Full-color editorial in muted warm tones (charcoal, oat, cream), soft directional window light, gentle contrast. Everything plain and well-fitted, no visible logos.`,
    outfits:[
     ["他：米白麻花毛衣＋淺藍牛津｜她：駝色大衣＋高領＋寬西褲","He wears a cream cable-knit sweater over a light blue oxford shirt with charcoal trousers and suede loafers. She wears an oversized camel wool coat open over a fine-knit turtleneck and wide tailored trousers with pointed loafers."],
@@ -365,15 +365,17 @@ Bag: only the leather bag from the uploaded product photo. If no product photo i
  },
  f:{
   daily:{
-   refs:[["f_edit","主要參考","the main reference: this exact woman's face, hair, skin and figure are the identity to keep"],["f_face","臉部特寫","a close-up of the same woman's face"],["f_sheet","三視圖","character sheet of the same woman: use it only for body proportions and side or back angles; her face always comes from Image 1"]],
-   base:`Model: the exact same woman as the uploaded face reference image, the same person in every photo. Model proportions about 7.5 to 8 heads tall. Age 25, 170 cm, tall and slender.
-Hair exactly as in the reference: long cool dark-brown layered waves with airy curtain bangs (八字瀏海) over her forehead.
-Skin: very fair, cool-toned East Asian skin (冷白皮), as fair as in the reference. Do not let warm indoor or street light turn her skin yellow or tan.
+   refs:[["f_edit","正面主臉","the main reference: this exact woman's face from the front; her identity, face width and features always come from this photo"],["f_face","臉部四角度","face angle sheet of the same woman (two three-quarter views, one side profile, one smile): use the panel closest to the angle in this photo. Never output a grid"],["f_sheet","全身三視圖","full-body sheet of the same woman (front, side, back): use it only for body proportions and hair length, not for the clothes. Never output a grid"]],
+   base:`Model: the exact same woman as the uploaded face reference image, the same person in every photo. Model proportions about 7.5 heads tall. Age 27, 170 cm, naturally slender.
+Face: slim soft oval, slim cheeks and a soft jawline exactly as in Image 1. Do not widen or round the face, do not add cheek fullness, do not sharpen the chin. Keep the tiny faint mole on her cheek.
+Hair as in the reference: long dark-brown hair, softly straight to slightly wavy, with light airy see-through bangs.
+Skin: healthy, fair, with a cool undertone and a slight natural pink, fine real pores, soft matte finish. Her skin takes on the light and color of the scene in the same way as her clothes and the background around her; never paler, cooler or cleaner than the place she is in. Bright clear under-eyes, no red eye rims, no greasy shine.
 Aura: a confident, independent city woman who is naturally warm and approachable: bright, self-assured, someone who knows where she is going. Not aloof, not tired, not shy, not childish, not an office worker on her way home.
-Expression: bright clear eyes, a natural easy smile (from a soft closed-lip smile to a light smile with a hint of teeth), relaxed and confident.
+Expression: bright, awake eyes with a hint of warmth, mouth gently closed or a very light smile, relaxed and confident, not melancholy.
+Mouth: small, as in the reference, lips relaxed. When she smiles, the warmth shows mainly in her eyes and the mouth stays small; never stretched wide, no dark or pulled mouth corners.
 Posture: shoulders back and open, purposeful stride or relaxed stance, often one hand lightly on the bag strap.
-Makeup: clean fresh skin, defined natural brows, subtle eyeliner at the outer corners, soft blush and contour, a muted rose lip.
-Identity lock: she must be instantly recognizable as the exact same woman as in the main reference in every photo, even when her face is small in the frame; keep her face shape, eyes, smile, curtain bangs and hair color unchanged. Do not invent a different, similar-looking woman.
+Makeup: almost none, natural brows, muted dusty-rose lips. No blush patches, no contour.
+Identity lock: she must be instantly recognizable as the exact same woman as in the main reference in every photo, even when her face is small in the frame; keep her face shape and width, eyes, small mouth, airy bangs and hair color unchanged. Do not invent a different, similar-looking woman.
 Bag: only the leather bag from the uploaded product photo. If no product photo is uploaded, she carries no bag at all.`,
    outfits:[
     ["米色風衣＋黑針織＋炭灰西褲","A tailored oat-beige trench coat worn open over a fitted black knit top, high-waisted straight charcoal trousers, black leather loafers."],
@@ -398,14 +400,16 @@ Bag: only the leather bag from the uploaded product photo. If no product photo i
    poses:["She carries the bag on her shoulder, arm relaxed, standing slightly turned.","She holds the bag in front of her with both hands, looking down at it.","She wears the bag crossbody, walking naturally.","Close-up of her hand resting on the bag, showing the leather texture."]
   },
   edit:{
-   refs:[["f_edit","主要參考","the main reference: this exact woman's face, hair, skin and figure are the identity to keep"],["f_face","臉部特寫","a close-up of the same woman's face"],["f_sheet","三視圖","character sheet of the same woman: use it only for body proportions and side or back angles; her face always comes from Image 1"]],
-   base:`Model: the exact same woman as the uploaded face reference image. Same identity in every photo, face exactly as in Image 1. Age 25. Only her expression, outfit and setting change.
-Tall and slender, 170 cm, elegant posture.
-Skin: very fair, cool-toned East Asian skin (冷白皮), as fair as or fairer than in the reference. Keep her skin neutral and cool even though the scene has warm tones; do not let the warm light turn her skin yellow or tan. Keep her clearly East Asian features.
-Expression: calm and confident with a soft, self-assured closed-lip smile; poised, not cold.
+   refs:[["f_edit","正面主臉","the main reference: this exact woman's face from the front; her identity, face width and features always come from this photo"],["f_face","臉部四角度","face angle sheet of the same woman (two three-quarter views, one side profile, one smile): use the panel closest to the angle in this photo. Never output a grid"],["f_sheet","全身三視圖","full-body sheet of the same woman (front, side, back): use it only for body proportions and hair length, not for the clothes. Never output a grid"]],
+   base:`Model: the exact same woman as the uploaded face reference image. Same identity in every photo, face exactly as in Image 1. Age 27. Only her expression, outfit and setting change.
+Naturally slender, 170 cm, elegant posture.
+Face: slim soft oval, slim cheeks and a soft jawline exactly as in Image 1. Do not widen or round the face, do not add cheek fullness, do not sharpen the chin. Keep the tiny faint mole on her cheek.
+Skin: healthy, fair, with a cool undertone and a slight natural pink, fine real pores, soft matte finish. Her skin takes on the light and color of the scene in the same way as her clothes and the background around her; never paler, cooler or cleaner than the place she is in. Bright clear under-eyes, no red eye rims, no greasy shine.
+Expression: calm, awake and confident, mouth gently closed, warmth in the eyes; poised, not cold, not sad.
+Mouth: small, as in the reference, lips relaxed. When she smiles, the warmth shows mainly in her eyes and the mouth stays small; never stretched wide, no dark or pulled mouth corners.
 Pose and framing: relaxed editorial pose, weight on one leg, near a tall window, leaning on the frame or one hand lightly touching her necklace. Not standing stiffly in the center. Knee-up framing, 85mm lens, slightly off-center.
-Hair exactly as in the face reference: long cool dark-brown layered waves with airy curtain bangs.
-Makeup: polished and fresh: soft natural brows, thin brown eyeliner slightly extended, light mascara, soft blush high on the cheeks, a muted rose lip.
+Hair as in the reference: long dark-brown hair, softly straight to slightly wavy, with light airy see-through bangs.
+Makeup: almost none, natural brows, muted dusty-rose lips. No blush patches, no contour.
 Aura: a confident, independent woman, warm and approachable, quietly elegant. Korean-style soft old money: refined, effortless, understated. Small gold stud earrings at most. Everything plain, well-fitted, no visible logos.
 Full-color editorial portrait in muted warm tones (charcoal, oat, cream), soft directional window light, gentle contrast, magazine cover mood.
 Bag: only the leather bag from the uploaded product photo. If no product photo is uploaded, she carries no bag at all.`,
@@ -517,10 +521,10 @@ function render(){
 document.querySelectorAll('[name=who],[name=mode]').forEach(r=>r.onchange=render);
 document.addEventListener('change',e=>{if(e.target.closest('#outfits,#scenes,#per,#model,#size,#howMany,#frame,#gaze,#angle,#dof,#real')){$('#perLbl').textContent=$('#howMany').value==='total'?'總張數':'每組張數';summary()}});
 
-let coupleRef=null; try{coupleRef=localStorage.getItem('sm_coupleref')}catch(e){}
+let coupleRef=null; try{coupleRef=localStorage.getItem('sm_coupleref_v2')}catch(e){}
 function drawCouple(){
   $('#coupleShow').innerHTML=coupleRef?`<figure class="bagfig"><img src="${coupleRef}"><button class="bagx" id="coupleX" title="移除">✕</button><span class="bagtag">情侶</span></figure><span class="note" style="align-self:center">已套用</span>`:'<span class="note">尚未設定</span>';
-  const x=document.getElementById('coupleX'); if(x)x.onclick=()=>{coupleRef=null;try{localStorage.removeItem('sm_coupleref')}catch(e){};drawCouple();summary()};
+  const x=document.getElementById('coupleX'); if(x)x.onclick=()=>{coupleRef=null;try{localStorage.removeItem('sm_coupleref_v2')}catch(e){};drawCouple();summary()};
 }
 function useCouple(){return cur().who==='c'&&!!coupleRef}
 function drawBags(){
@@ -532,7 +536,7 @@ function drawBags(){
 $('#coupleFile').onchange=async e=>{
   const f=e.target.files[0]; if(!f)return;
   coupleRef=await shrink(f); e.target.value='';
-  try{localStorage.setItem('sm_coupleref',coupleRef)}catch(err){alert('瀏覽器空間不足，這次可以用，但下次要重放')}
+  try{localStorage.setItem('sm_coupleref_v2',coupleRef)}catch(err){alert('瀏覽器空間不足，這次可以用，但下次要重放')}
   drawCouple(); summary();
 };
 let BAGLIB=[];
@@ -606,7 +610,7 @@ function buildPrompt({oi,si,outfit}){
   const pose=$('#poseCustom').value.trim()||(c.poses[$('#pose').value]??'');
   let imgs=c.refs.map(([,t,en],i)=>`Image ${i+1}: ${en?en:t==='三視圖'?'character reference sheet (use for body, hair and angles; the face comes from Image 1)':t==='臉孔參考'?'face reference, the identity to keep':'additional reference of the same person'}.`);
   const cOff=useCouple()?1:0;
-  if(cOff)imgs.push(`Image ${c.refs.length+1}: a finished photo of this exact couple together. This is the master reference: keep both faces, their hair, their height difference and the bag exactly as in this photo. Only clothes, place and pose change.`);
+  if(cOff)imgs.push(`Image ${c.refs.length+1}: a finished photo of this exact couple together. Use it for how the two look together: both faces, their hair and their height difference. Each face must also match that person's own face reference. The bag always comes from the product photos, never from this photo. Clothes, place and pose change.`);
   bags.forEach((_,i)=>imgs.push(`Image ${c.refs.length+cOff+i+1}: ${i===0?'product photo of the whole leather bag':'close-up detail photo of the same bag (hardware, strap, leather)'}.`));
   const rules=RULES.replace('@@CANDID@@',k.mode==='daily'?CANDID:NOCANDID).replace('@@FILM@@\n',k.mode==='daily'?'':'Film look: shot on 35mm film, Kodak Portra 400, visible fine grain, slightly soft focus at the edges.\n');
   return [

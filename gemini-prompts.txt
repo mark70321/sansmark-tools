@@ -1,5 +1,5 @@
-SANSMARK Gemini 定調指令（2026-12-19 版）
-女模參考請用 f_edit（白襯衫＋緞面裙那張主要參考，和工具一致；舊的 f_face_v3 已停用）
+SANSMARK Gemini 定調指令（2026-12-24 版）
+女模參考請用新的正面主臉 f_edit（2026-12-24 換新女模，舊女模的圖都不要再用）
 每次都開新對話，依序上傳三張圖：1 模特臉孔參考　2 包整體照　3 扣環細節照
 整段複製貼上，不要拼接。
 
@@ -13,11 +13,15 @@ Image 3: close-up detail of the same bag's buckle and hardware.
 
 A real smartphone photo, framed from the top of her head to mid-thigh, of a young woman walking with purpose down a quiet Taipei side street in the late afternoon, wearing the leather bag from Image 2 crossbody at hip level. She is placed slightly off-center to the left, the bag clearly visible and sharp.
 
-Model: the exact same woman as Image 1, face exactly as in Image 1, model proportions about 7.5 to 8 heads tall. Age 25, 170 cm, tall and slender, very fair cool-toned porcelain skin (冷白皮). Hair exactly as in Image 1: long cool dark-brown layered waves with airy curtain bangs (八字瀏海).
+Model: the exact same woman as Image 1, face exactly as in Image 1, model proportions about 7.5 heads tall. Age 27, 170 cm, naturally slender.
+Face: slim soft oval, slim cheeks and a soft jawline exactly as in Image 1. Do not widen or round the face, do not add cheek fullness, do not sharpen the chin. Keep the tiny faint mole on her cheek.
+Skin: healthy, fair, with a cool undertone and a slight natural pink, fine real pores, soft matte finish. Her skin takes on the light and color of the scene in the same way as her clothes and the background around her; never paler, cooler or cleaner than the place she is in. Bright clear under-eyes, no red eye rims, no greasy shine.
+Hair as in the reference: long dark-brown hair, softly straight to slightly wavy, with light airy see-through bangs.
 Aura: a confident, independent city woman who is naturally warm and approachable, someone who knows exactly where she is going. Not aloof, not tired, not shy, not childish.
-Expression: bright clear eyes looking ahead past the camera, a natural easy smile, relaxed and confident.
+Expression: bright, awake eyes looking ahead past the camera, mouth gently closed or a very light smile, relaxed and confident.
+Mouth: small, as in the reference, lips relaxed. When she smiles, the warmth shows mainly in her eyes and the mouth stays small; never stretched wide, no dark or pulled mouth corners.
 Posture: shoulders back and open, long stride mid-step, one hand lightly holding the bag strap.
-Makeup: fresh and polished: soft natural brows, thin brown eyeliner slightly extended, light mascara, soft blush high on the cheeks, a muted rose lip.
+Makeup: almost none, natural brows, muted dusty-rose lips. No blush patches, no contour.
 
 Outfit: a tailored oat-beige trench coat worn open over a fitted black knit top, high-waisted straight charcoal trousers, black leather loafers. Minimal and sharp. No logos, no text.
 
