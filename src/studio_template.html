@@ -259,7 +259,7 @@ function est(n){const m=$('#model').value,q=$('#qual').value;if(m.includes('nano
 const NT=32;
 
 /* ---------- 呼叫模型 ---------- */
-const TR=[[/invalid.*api key|incorrect api key|API key not valid/i,'金鑰不正確，請到「金鑰設定」重貼一次'],[/verif/i,'OpenAI 要求先完成組織驗證（平台 Settings → Organization）'],[/quota|billing|insufficient/i,'帳戶沒有餘額或額度用完，請先儲值'],[/moderation|safety/i,'被內容審查擋下，換個穿搭或說法再試'],[/rate limit|429/i,'送太快了，等一分鐘再按重試']];
+const TR=[[/invalid.*api key|incorrect api key|API key not valid/i,'金鑰不正確，請到「金鑰設定」重貼一次'],[/verif/i,'OpenAI 要求先完成組織驗證（平台 Settings → Organization）'],[/spend.?limit/i,'已達到你設定的每月支出上限，到 OpenAI 後台調高或等下個月'],[/quota|billing|insufficient/i,'帳戶沒有餘額或額度用完，請先儲值'],[/moderation|safety/i,'被內容審查擋下，換個穿搭或說法再試'],[/rate limit|429/i,'送太快了，等一分鐘再按重試']];
 const nice=e=>{const t=e.message||String(e);for(const[r,z]of TR)if(r.test(t))return z;return /failed to fetch|networkerror/i.test(t)?'連不上，檢查網路後重試':t};
 async function call({prompt,imgs},ratio){
   const m=$('#model').value;
