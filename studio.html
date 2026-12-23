@@ -209,7 +209,7 @@ function faces(R,w,full){
   else{const k=w==='m'?['mf','ma','mb']:['ff','fa','fb'],p=w==='m'?'man':'woman';
     R.push([REF[k[0]],`the ${p}'s face, front reference`]);if(full)R.push([REF[k[1]],`face angles of the same ${p}, only to understand the face from the side; never output a grid`],[REF[k[2]],`full body of the same ${p}, only for body proportions, not for clothes; never output a grid`])}}
 const idText=w=>w==='c'?`The man: ${ID.m}.\nThe woman: ${ID.f}.\nHe is about 15 cm taller. Never blend their features.`:`The ${w==='m'?'man':'woman'}: ${ID[w]}.`;
-const bagText=(worn=true)=>!bag.photos.length&&!bag.en?'There is no bag in this photo.':`The bag is a real product and must match its photos exactly. ${bag.en}\n${worn?"When worn crossbody, the strap is one continuous piece that runs over the outside of the clothes, across the chest and clearly over the top of the opposite shoulder, never vanishing under an arm or inside a jacket. The front of the bag faces the camera, fully visible, not covered by hands, hair or clothes, with a soft contact shadow on the clothes.":"Every item keeps its true real-world size relative to the bag."}`;
+const bagText=(worn=true)=>!bag.photos.length&&!bag.en?'There is no bag in this photo.':`The bag is a real product and must match its photos exactly. ${bag.en}\n${worn?"When worn crossbody, the strap is one continuous piece that runs over the outside of the clothes, across the chest and clearly over the top of the opposite shoulder, never vanishing under an arm or inside a jacket. The front of the bag faces the camera, fully visible, not covered by hands, hair or clothes, with a soft contact shadow on the clothes. The bag hangs low at the front of the hip, its top zipper close to horizontal, never up at the chest or ribs and never steeply tilted.":"Every item keeps its true real-world size relative to the bag."}`;
 const REAL="It must feel like a real place captured in one single exposure, never like figures cut out and placed on a background. Edges vary: some crisp, some soft or almost lost. The background blurs gradually with distance. The same fine sensor noise, contrast and color cover people, bag and background, with slight color reflections from the surroundings on clothes. Real skin with fine pores and a soft matte finish, evenly healthy, no greasy shine.\nMouths stay small and relaxed; any smile is mostly in the eyes, never stretched, no dark mouth corners. Necks and hands are anatomically natural.\nNo readable text, no logos, no beauty filter, no HDR, no sharpening, no cinematic filter, no fashion-advertisement look.";
 const list=R=>'Reference images in order:\n'+R.map((r,i)=>`Image ${i+1}: ${r[1]}.`).join('\n');
 const lightOf=t=>{const v=$('#light').value;return LIGHT[v!=='auto'?v:t==='o'?'shade':t==='s'?'studio':'window']};
@@ -339,7 +339,7 @@ $('#view').onpointermove=e=>{if(!dg)return;if(dg.b){const[p,q]=at(e),[a,b]=dg.b,
 $('#view').onpointerup=$('#view').onpointercancel=()=>dg=null;
 $('#vFix').onclick=()=>{V.fix=!V.fix;$('#fixBox').hidden=!V.fix;$('#vFix').textContent=V.fix?'回到移動畫面':'框選局部重修';$('#view').style.cursor=V.fix?'crosshair':'grab';if(V.fix)$('#fixS').textContent='先放大，再框住要修的地方，四周留一點邊。';else V.box=null;paint()};
 $('#fixGo').onclick=async()=>{
-  const v=V,b={...v.box},k=$('#fixK').value,t=$('#fixT').value.trim(),K=v.ref;if(k==='own'&&!t)return $('#fixT').focus();
+  const v=V,u0=v.box,mg=Math.round(u0.w*.18),bw=Math.min(u0.w+mg*2,v.i.width,v.i.height),b={w:bw,x:Math.max(0,Math.min(v.i.width-bw,u0.x-mg)),y:Math.max(0,Math.min(v.i.height-bw,u0.y-mg))},k=$('#fixK').value,t=$('#fixT').value.trim(),K=v.ref;if(k==='own'&&!t)return $('#fixT').focus();
   if(!LS.get(isG()?'sm_key':'sm_key_openai',''))return $('#dSet').showModal();
   const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(v.i,b.x,b.y,b.w,b.w,0,0,1024,1024);
   const R=[[c.toDataURL('image/png'),'an enlarged crop of a photo, the image to edit']],want=k==='own'?null:k;
@@ -349,7 +349,7 @@ $('#fixGo').onclick=async()=>{
   try{const r=await call({prompt:`${list(R)}\n\nEdit Image 1. ${what}\n\n${K.en}\n\nKeep the exact same crop, framing, position, scale, perspective, light, color, noise and softness. Everything else, especially near the four edges, stays exactly as it is. One single square photo.`,imgs:R.map(x=>x[0])},1);
     const n=await load(r.url),o=document.createElement('canvas');o.width=v.i.width;o.height=v.i.height;const q=o.getContext('2d');q.drawImage(v.i,0,0);
     const w=Math.round(b.w),p=document.createElement('canvas');p.width=p.height=w;const u=p.getContext('2d');u.imageSmoothingQuality='high';u.drawImage(n,0,0,w,w);
-    const e=Math.max(4,Math.round(w*.09));u.globalCompositeOperation='destination-in';for(const h of[0,1]){const G=h?u.createLinearGradient(0,0,0,w):u.createLinearGradient(0,0,w,0);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(e/w,'#000');G.addColorStop(1-e/w,'#000');G.addColorStop(1,'rgba(0,0,0,0)');u.fillStyle=G;u.fillRect(0,0,w,w)}
+    const e=Math.max(4,Math.round(mg*.8));u.globalCompositeOperation='destination-in';for(const h of[0,1]){const G=h?u.createLinearGradient(0,0,0,w):u.createLinearGradient(0,0,w,0);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(e/w,'#000');G.addColorStop(1-e/w,'#000');G.addColorStop(1,'rgba(0,0,0,0)');u.fillStyle=G;u.fillRect(0,0,w,w)}
     q.drawImage(p,Math.round(b.x),Math.round(b.y));
     const it=mk({who:v.it.who,bagId:v.it.bagId,label:v.it.label.replace(/（已修）$/,'')+'（已修）',state:'ok',url:o.toDataURL('image/png'),cost:r.cost});it.name=v.it.name.replace(/(_fix)?\.png$/,'_fix.png');items.push(it);draw(it);save(it);stat();
     if($('#dView').open&&V===v){await openView(it);V.x=b.x+b.w/2;V.y=b.y+b.w/2;V.z=v.z;paint();$('#vTitle').textContent=it.label+'，只換了框起來的地方，原圖還在'}
@@ -366,7 +366,7 @@ function lists(){
   show('#fWho',!st);show('#fSrc',sw);show('#fGar',sw);show('#fSce',!sw);show('#fShots',sd);show('#fCam',!sw&&!sd);show('#fLight',!sw);show('#fNum',!sd);show('#fRatio',!sw);
   document.querySelectorAll('#fCam .row').forEach(x=>x.hidden=st);
   $('#lOut').textContent=st?'道具（可多選）':sd?'穿搭（選一套，整組共用）':sw?'換成哪幾套（可多選）':'穿搭（可多選，輪流用）';$('#lSce').textContent=sd?'場景（選一個）':'場景（可多選，輪流用）';
-  const ko=mode+(st?'':w),ks=st?'S':'P',mo=mem['o'+ko]||[0],ms=mem['s'+ks]||[0];
+  const ko=mode+(st?'':w),ks=st?'S':'P',mo=mem['o'+ko]||(sw?[]:[0]),ms=mem['s'+ks]||[0];
   $('#outs').innerHTML=box(st?PROP:OUT[w],i=>mo.includes(i));$('#sces').innerHTML=box(st?SSCE:SCE,i=>ms.includes(i));
   if(sd)['#outs','#sces'].forEach(s=>one(s));
   const P=POSE[st?'s':w];$('#pose').innerHTML=P.map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join('');
