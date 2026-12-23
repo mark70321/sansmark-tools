@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SANSMARK 影像工作室</title>
+<style>
+:root{--oat:#EDE7DC;--paper:#F8F5EF;--ink:#1C1B19;--mid:#5A554C;--line:#D6CDBD;--bad:#8a2b1d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--oat);color:var(--ink);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header{background:var(--ink);color:var(--oat);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:16px;letter-spacing:.36em;font-weight:400}
+header a,header button{color:var(--oat);font-size:13px}
+main{display:grid;grid-template-columns:430px minmax(0,1fr);min-height:calc(100vh - 56px)}
+aside{padding:20px 22px 120px;border-right:1px solid var(--line);background:var(--paper)}
+section.out{padding:20px 22px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{border-right:0;padding-bottom:24px}}
+input,select,textarea,button{font:inherit;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:0;padding:8px 10px;max-width:100%}
+select,textarea,input[type=password],input[type=text]{width:100%}
+textarea{min-height:60px;resize:vertical}
+button{cursor:pointer;background:var(--ink);color:var(--oat);border-color:var(--ink)}
+button.g{background:transparent;color:var(--ink);border-color:var(--mid)}
+header button.g{color:var(--oat);border-color:var(--mid)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid #7a6a4a;outline-offset:2px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink)}
+.tabs button{border:0;background:transparent;color:var(--ink);padding:10px 2px;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--oat)}
+.hint{font-size:13px;color:var(--mid);margin:8px 0 0}
+.f{margin-top:18px}
+.f>b,.f>label>b{display:block;font-weight:600;margin-bottom:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;border:1px solid var(--mid)}
+.seg label{flex:1;text-align:center;padding:7px 0;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){background:var(--ink);color:var(--oat)}
+.seg label:has(input:focus-visible){outline:2px solid #7a6a4a}
+.list{max-height:216px;overflow:auto;border:1px solid var(--line);background:#fff;padding:6px 10px}
+.list label{display:flex;gap:8px;padding:4px 0;cursor:pointer;font-size:14px;line-height:1.45}
+.list input{margin-top:4px;flex:none}
+.th{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.th figure{margin:0;position:relative;width:64px}
+.th img{width:64px;height:78px;object-fit:cover;display:block;border:1px solid var(--line)}
+.th figcaption{font-size:11px;color:var(--mid);line-height:1.3}
+.x{position:absolute;top:2px;right:2px;width:24px;height:24px;padding:0;line-height:22px;border-radius:50%;background:rgba(28,27,25,.78);border:0;color:#fff}
+.go{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);margin:20px -22px -120px;padding:14px 22px}
+@media(max-width:900px){.go{margin-bottom:-24px}}
+.go button{padding:11px 20px}
+.sum{font-size:13px;color:var(--mid);margin-bottom:8px}
+.err{color:var(--bad)}
+.bar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:13px;color:var(--mid)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);position:relative}
+.card>img{width:100%;display:block;cursor:zoom-in}
+.wait{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:13px;color:var(--mid);background:var(--paper)}
+.meta{padding:8px 10px;font-size:12px;color:var(--mid)}
+.act{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.act button{padding:4px 9px;font-size:12px}
+.spin{width:22px;height:22px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:s 1s linear infinite;margin:0 auto 8px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:4s}}
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(1180px,96vw);max-height:94vh}
+dialog::backdrop{background:rgba(28,27,25,.85)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.db{padding:14px 16px}
+.cmp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.view{position:relative;height:min(68vh,680px);overflow:hidden;background:#111;touch-action:none;cursor:grab}
+.view canvas{width:100%;height:100%;display:block}
+.cmp aside{padding:0;border:0;background:transparent}
+.cmp aside img{width:100%;max-height:38vh;object-fit:contain;background:#ddd}
+.ck label{display:flex;gap:8px;font-size:14px;padding:3px 0}
+.ck input{margin-top:5px}
+details summary{cursor:pointer;font-size:13px;color:var(--mid)}
+pre{white-space:pre-wrap;font-size:12px;background:#fff;border:1px solid var(--line);padding:10px;max-height:300px;overflow:auto}
+</style>
+</head>
+<body>
+<header><h1>SANSMARK</h1><div><button class="g" id="setBtn">金鑰設定</button>　<a href="pipeline.html">舊版</a></div></header>
+<main>
+<aside>
+  <div class="tabs" id="tabs">
+    <button data-m="scene">情境照</button><button data-m="seed">種草組圖</button><button data-m="swap">換衣服</button><button data-m="still">商品靜物</button>
+  </div>
+  <p class="hint" id="mHint"></p>
+
+  <div class="f" id="fWho"><b>模特</b>
+    <div class="seg"><label><input type="radio" name="who" value="c" checked>情侶</label><label><input type="radio" name="who" value="m">男模</label><label><input type="radio" name="who" value="f">女模</label></div>
+    <div class="th" id="refs"></div></div>
+
+  <div class="f" id="fSrc"><b>要換衣服的照片</b><input type="file" id="srcFile" accept="image/*"><div class="th" id="srcShow"></div>
+    <p class="hint">也可以在右邊任何一張成品按「換衣服」帶進來。照片裡是誰，上面就選誰。</p></div>
+  <div class="f" id="fGar"><b>指定衣服的照片（可不放）</b><input type="file" id="garFile" accept="image/*"><div class="th" id="garShow"></div>
+    <p class="hint">放了就照這件衣服換，下面的穿搭只當搭配說明。</p></div>
+
+  <div class="f"><label><b>包款</b><select id="bag"></select></label>
+    <div id="ownBag"><input type="file" id="bagFile" accept="image/*" multiple style="margin-top:8px"><textarea id="bagText" placeholder="包的細節：皮種、尺寸、五金、肩帶怎麼接" style="margin-top:8px"></textarea></div>
+    <div class="th" id="bagShow"></div></div>
+
+  <div class="f" id="fOut"><b id="lOut">穿搭</b><div class="list" id="outs"></div><input type="text" id="outOwn" placeholder="或自己寫一套（中文可以）" style="margin-top:8px"></div>
+  <div class="f" id="fSce"><b id="lSce">場景</b><div class="list" id="sces"></div><input type="text" id="sceOwn" placeholder="或自己寫一個場景（中文可以）" style="margin-top:8px"></div>
+  <div class="f" id="fShots"><b>這組要拍哪幾張</b><div class="list" id="shots"></div>
+    <p class="hint">第 1 張先出，後面幾張會拿它鎖定穿搭和當天的感覺，看起來才像同一天拍的。</p></div>
+
+  <div class="f" id="fCam"><div class="row">
+    <label><b>構圖</b><select id="frame"><option value="half">半身（推薦）</option><option value="full">全身</option><option value="chest">不露臉，包最大</option><option value="banner">官網橫幅留白</option></select></label>
+    <label><b>視線</b><select id="gaze"><option value="nat">自然，不看鏡頭</option><option value="cam">看鏡頭</option></select></label></div>
+    <label style="display:block;margin-top:10px"><b>動作</b><select id="pose"></select></label></div>
+  <div class="f" id="fLight"><label><b>光線</b><select id="light">
+    <option value="auto">自動（依場景選）</option><option value="shade">樹蔭逆光，髮絲透光</option><option value="side">柔和側光，立體感強</option><option value="window">窗邊側光</option><option value="cloud">明亮陰天，最平均</option></select></label></div>
+
+  <div class="f"><div class="row">
+    <label><b>模型</b><select id="model"><option value="gpt-image-2.6-sunburst">GPT Sunburst（推薦）</option><option value="gpt-image-2.6-flare">GPT Flare（較快）</option><option value="gemini-nano-banana-3">Nano Banana 3</option><option value="gemini-3-pro-image-preview">Nano Banana Pro</option></select></label>
+    <label id="fNum"><b>張數</b><select id="num"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></label>
+    <label id="fRatio"><b>比例</b><select id="ratio"><option>4:5</option><option>9:16</option><option>1:1</option><option>16:9</option></select></label>
+    <label><b>品質</b><select id="qual"><option value="draft">試構圖（便宜）</option><option value="std" selected>正式</option><option value="big">正式大圖 2K</option></select></label></div></div>
+  <div class="f"><label><b>補充要求（可不填）</b><textarea id="extra" placeholder="例如：男生笑一點、包再靠前面一點"></textarea></label></div>
+  <details class="f"><summary>看第一張會送出的提示詞</summary><pre id="pv"></pre></details>
+
+  <div class="go"><div class="sum" id="sum"></div><button id="go">開始生成</button> <button class="g" id="stop" disabled>停止</button></div>
+</aside>
+<section class="out">
+  <div class="bar"><span id="stat">作品會存在這個瀏覽器，重新整理也還在。</span><span><button class="g" id="dlAll">全部下載</button> <button class="g" id="clr">清空作品</button></span></div>
+  <div class="grid" id="grid"></div>
+</section>
+</main>
+
+<dialog id="dSet"><div class="dh"><b>金鑰設定</b><button class="g" data-close>關閉</button></div><div class="db">
+  <label><b>OpenAI API 金鑰（GPT 模型用）</b><input type="password" id="kO" autocomplete="off" placeholder="sk-…"></label>
+  <label style="display:block;margin-top:14px"><b>Gemini API 金鑰（Nano Banana 用）</b><input type="password" id="kG" autocomplete="off"></label>
+  <p class="hint">金鑰只存在這個瀏覽器，生成時直接送到 OpenAI 或 Google，不會進 GitHub。</p><button id="kSave">儲存</button></div></dialog>
+
+<dialog id="dView"><div class="dh"><b id="vTitle">檢查</b><span><button id="vFix">框選局部重修</button> <button class="g" data-close>關閉</button></span></div><div class="db"><div class="cmp">
+  <div><div class="view" id="view"><canvas id="cv"></canvas></div><p class="hint" id="vHint">滾輪或 ＋／－ 放大，拖曳移動。<button class="g" id="zi" style="padding:2px 10px">＋</button> <button class="g" id="zo" style="padding:2px 10px">－</button></p>
+    <div id="fixBox" hidden><div class="row"><label><b>要修什麼</b><select id="fixK"><option value="buckle">扣環，照實拍重畫</option><option value="strap">肩帶接頭，去掉金屬環和多餘帶尾</option><option value="own">自己寫</option></select></label><label><b>說明</b><input type="text" id="fixT" placeholder="選「自己寫」時填"></label></div><p><button id="fixGo" disabled>修這一塊</button> <span id="fixS" class="hint"></span></p></div></div>
+  <aside><img id="vRef" alt="實拍照對照"><div class="ck" id="vCk"></div></aside></div></div></dialog>
+
+<script>
+const REF={mf:"data:image/jpeg;base64,__m_front__",ma:"data:image/jpeg;base64,__m_angles__",mb:"data:image/jpeg;base64,__m_body__",ff:"data:image/jpeg;base64,__f_edit__",fa:"data:image/jpeg;base64,__f_face__",fb:"data:image/jpeg;base64,__f_sheet__",cp:"data:image/jpeg;base64,__c_pair__"};
+const HINT={scene:'品牌情境圖：指定模特背著包，在一個場景裡。適合貼文主圖和官網。',seed:'一次出一整組像朋友隨手拍的照片：同一個人、同一套衣服、不同角度。適合 IG 輪播和 Threads。鏡子自拍會自動換到玄關，喝咖啡會換到咖啡廳。發文時請用品牌的口吻，不要寫成真實客人的心得。',swap:'只換衣服，臉、姿勢、包和背景都不動。一張好圖可以變出很多套。',still:'只拍包，不出現人。'};
+// [中文, 英文]
+const OUT={
+c:[["他 藏青工裝外套＋灰T｜她 燕麥開襟＋白T","he wears a plain light-grey T-shirt under an open navy chore jacket, dark straight jeans and white sneakers. She wears an oat knit cardigan over a white top and charcoal wide-leg trousers"],
+["他 炭灰針織＋米白寬褲｜她 米白針織＋炭灰寬褲","he wears a charcoal knit sweater with cream wide trousers and white canvas sneakers. She wears a cream fine-knit top with charcoal wide-leg trousers and black loafers"],
+["他 白牛津＋石灰卡其｜她 淺藍牛津＋燕麥西褲","he wears an oversized white oxford shirt with stone-grey chinos and brown suede loafers. She wears a light blue oxford shirt tucked into high-waisted oat trousers with a slim black belt"],
+["他 駝色大衣＋黑高領｜她 炭灰大衣＋米白高領","he wears an open camel wool coat over a black turtleneck and charcoal trousers. She wears an open charcoal wool coat over a cream turtleneck and dark straight jeans"],
+["他 灰帽T＋黑寬褲｜她 短版飛行外套＋淺牛仔","he wears a heather-grey hoodie with loose black trousers and white sneakers. She wears a short oat bomber jacket over a white T-shirt with light-wash wide-leg jeans and white sneakers"],
+["他 條紋襯衫＋白T｜她 白襯衫＋丹寧長裙","he wears an open blue-and-white striped shirt over a white T-shirt with stone chinos. She wears a relaxed crisp white shirt with a long denim skirt and white sneakers"]],
+m:[["藏青工裝外套＋灰T＋深牛仔","a plain light-grey T-shirt under an open navy chore jacket, dark straight jeans, white sneakers"],
+["炭灰針織Polo＋石灰直筒褲","a charcoal fine-knit long-sleeve polo, untucked, stone-grey straight trousers, dark suede loafers"],
+["白牛津襯衫＋卡其褲","an oversized white oxford shirt, stone-grey chinos, brown suede loafers"],
+["駝色大衣＋黑高領","an open camel wool coat over a black turtleneck, charcoal trousers, dark leather shoes"],
+["灰帽T＋黑寬褲＋球鞋","a heather-grey hoodie, loose black trousers, white sneakers"],
+["米白針織＋深牛仔","a cream crew-neck knit sweater, dark straight jeans, white sneakers"],
+["黑T＋橄欖寬褲","a heavyweight black T-shirt, olive wide trousers, canvas sneakers"],
+["淺藍襯衫外搭白T","an open light blue oxford shirt over a white T-shirt, dark navy chinos, white sneakers"]],
+f:[["燕麥開襟＋白T＋炭灰寬褲","an oat knit cardigan over a white top, charcoal wide-leg trousers, black loafers"],
+["燕麥風衣＋白T＋炭灰直筒褲","an open oat trench coat over a plain white T-shirt, charcoal straight trousers, black loafers"],
+["柔白皺棉襯衫＋米白中長裙","a lightly crinkled soft-white cotton shirt, sleeves loosely rolled, a cream A-line midi skirt, a slim black belt, black ballet flats"],
+["炭灰西裝外套＋白T＋淺牛仔","an oversized charcoal blazer over a white T-shirt, light-wash straight jeans, white sneakers"],
+["黑高領＋駝色寬褲","a fitted black fine-knit turtleneck, camel wide trousers, black pointed flats"],
+["淺藍牛津＋燕麥西褲","a light blue oxford shirt tucked into high-waisted oat trousers, a slim black belt, black loafers"],
+["灰針織洋裝＋駝色大衣","a soft grey knit midi dress with an open long camel coat, black ankle boots"],
+["短版燕麥開襟＋淺色寬褲牛仔","a cropped oat cardigan buttoned up as a top, light-wash wide-leg jeans, white sneakers"],
+["條紋長袖＋黑直筒褲","a navy-and-cream striped long-sleeve top, straight black trousers, white sneakers"],
+["黑細肩帶＋肩披西裝外套","a black satin camisole with an oversized charcoal blazer over her shoulders, straight light jeans, black flats, tasteful and elegant"]]};
+const PROP=[["不放道具","no props, only the bag"],["一杯黑咖啡","a small plain ceramic cup of black coffee beside the bag"],["摺好的燕麥針織","a neatly folded oat knit sweater beside the bag"],["書和眼鏡","a linen-bound book without title and a pair of thin glasses"],["鑰匙和手錶","a simple set of keys and a leather-strap watch"],["她的隨身物","a slim card wallet, lip balm, ivory hair clip and white earbuds case, loosely arranged, all unbranded"],["他的隨身物","a leather wallet, keys, black sunglasses and white earbuds case, loosely arranged, all unbranded"]];
+const SCE=[["台北老公寓巷弄","a quiet Taipei residential alley with older apartment walls, potted plants and a few parked scooters","o"],["林蔭人行道","a tree-lined Taipei sidewalk","o"],["過馬路","a wide, clean zebra crossing in Taipei","o"],["河濱步道","a riverside path in Taipei","o"],["公園長椅","a park bench under trees","o"],["咖啡廳窗邊","a simple, quiet cafe table by a large window","i"],["書店走道","a small independent bookstore aisle","i"],["老公寓窗邊","a quiet old apartment with a tall window, pale plaster walls and wooden floor","i"],["捷運月台","a clean metro platform","i"],["美術館白牆","a minimal museum hall with pale walls","i"],["玄關準備出門","a small home entryway with a wooden bench, just before leaving home","i"],["素面淺灰牆（商品頁）","a plain light-grey studio wall","s"]];
+const SSCE=[["窗邊木長凳","a light oak bench beside a window","i"],["亞麻桌布","a wrinkled natural linen tablecloth near a window","i"],["大理石桌面","a honed pale marble tabletop","i"],["玄關椅子","an entryway chair with a wool coat hanging nearby","i"],["燕麥色素面背景","a plain seamless oat-beige studio background","s"],["炭黑背景","a deep charcoal studio background, low-key","s"],["米白平面俯拍","a plain matte off-white surface, seen from directly above","s"]];
+const POSE={
+c:[["他背包，她挽著他、抬眼看他","They walk side by side toward the camera. He wears the bag crossbody. Her arm is linked through his and she looks up at him, neck long and visible, chin level."],["她背包，他走在旁邊","They walk side by side. She wears the bag crossbody; he walks close beside her and looks at her with a relaxed face."],["他幫她調肩帶","They stand close. She wears the bag; he adjusts the shoulder strap on her shoulder. Only their eyes are lowered, necks stay long and natural."],["並肩站著","They stand shoulder to shoulder, relaxed. He wears the bag crossbody."],["兩人各背一個","Each of them wears one identical bag crossbody, walking in step."]],
+m:[["斜背走路","He wears the bag crossbody and walks naturally, one hand in his pocket."],["單肩背著站","He stands relaxed with the bag on one shoulder, one hand resting on the strap."],["坐著，包在旁邊","He sits, relaxed, the bag standing upright right beside him with its front to the camera."],["靠牆站","He leans lightly against a wall, wearing the bag crossbody."]],
+f:[["斜背走路","She wears the bag crossbody and walks naturally, neck long, chin level."],["單肩背著站","She stands relaxed with the bag on one shoulder, one hand resting on the strap."],["坐著，包放腿上","She sits, relaxed, the bag on her lap with its front to the camera."],["回頭看","She wears the bag crossbody, has walked past and turns her head back toward the camera."]],
+s:[["正面立著","Front view at eye level, the bag standing upright."],["四分之三角度","Three-quarter view showing the front and the side thickness, the strap lying in one relaxed loop beside it."],["俯拍平放","Top-down flat lay, the strap in a soft curve."],["隨性側躺","The bag rests casually, slightly slouched, the strap draped loosely."]]};
+const SHOT=[["主圖：走在路上，整套穿搭看得到","walking toward the camera, full outfit visible from head to below the knees, the bag worn crossbody at the hip","p"],["全身鏡自拍","a mirror selfie in a plain full-length mirror, a phone in a plain case held at chest height and not covering the face, the bag worn crossbody and shown the correct way round","p",["at home in a small entryway with a plain mirror, just before going out","i"]],["坐下來喝咖啡","sitting at a small table with a plain cup, the bag placed on the table edge or the seat beside, front to the camera, seen from across the table","p",["a simple, quiet cafe by a large window","i"]],["包的近景，不露臉","a close crop from chest to thigh, no face, the bag large and sharp, one hand resting on the strap","b"],["手在拿東西的瞬間","a close view of a hand taking keys out of the open bag, no face, front buckle visible","b"],["背影或側影","seen from behind and slightly to the side while walking, the strap crossing the back, the bag at the hip","p"],["包單獨放著","the bag alone on a chair or bench in the same place, with the jacket or cardigan from the outfit lying beside it, no person","b"]];
+const LIGHT={
+shade:"Late morning. The subject is in the open shade of a tree. Sunlight comes from behind, from the upper right, so the background is brighter than the face, with a thin, soft, irregular touch of light on parts of the hair and sleeves, never a continuous white outline. The face is lit by soft light bouncing from walls and ground, with gentle natural shadow.",
+side:"Soft natural daylight from the upper left. The left side is gently brighter, the right side falls into soft, clearly visible shadow. Everything casts soft shadows in the same direction.",
+window:"Soft daylight from one large window on the left. Gentle, clearly visible shadow on the opposite side of everything in the room. The room behind is a little darker.",
+cloud:"Bright, soft overcast daylight, neutral in color, still with gentle shadows under the chin, in fabric folds and beneath the bag.",
+studio:"Soft directional daylight from the front left, one gentle shadow falling to the right."};
+const FR={half:"Framing: from just above the head to just above the knees, slightly off-center.",full:"Framing: full body, head to toe, slightly off-center.",chest:"Framing: from the chin down to mid-thigh, no face shown, the bag large and sharp.",banner:"Framing: wide, calm composition, the subject on the right third, plenty of quiet empty space on the left for text."};
+const ID={m:"exactly the face in his front reference: same face width, jaw, eyes, thick straight brows, nose, lips, natural light-beige skin and thick black swept-back hair. About 28, 185 cm, slender with broad shoulders. Do not beautify, whiten, slim or make him younger",
+f:"exactly the face in her front reference: slim soft oval face, slim cheeks, soft jawline, small mouth, long dark-brown hair, light airy see-through bangs. About 27, 170 cm, naturally slender. Fair skin with a neutral to slightly pink undertone, not yellow. Do not widen, sharpen or beautify her face"};
+
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let mode='scene',LIB=[],bag={photos:[],roles:[],en:'',checks:[]},src=null,gar=null,items=[],busy=false,stop=false;
+const who=()=>$('[name=who]:checked').value, isG=()=>$('#model').value.startsWith('gemini');
+
+/* ---------- 作品保存 ---------- */
+const db=new Promise(r=>{try{const q=indexedDB.open('sansmark_studio',1);q.onupgradeneeded=()=>q.result.createObjectStore('w',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const dbDo=async(m,f)=>{const d=await db;if(!d)return null;return new Promise(r=>{const t=d.transaction('w',m),q=f(t.objectStore('w'));t.oncomplete=()=>r(q&&q.result);t.onerror=t.onabort=()=>r(null)})};
+const save=it=>dbDo('readwrite',s=>s.put({id:it.id,url:it.url,name:it.name,label:it.label,who:it.who,bagId:it.bagId,cost:it.cost}));
+
+/* ---------- 圖片工具 ---------- */
+const load=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(new Error('圖片讀不出來'));i.src=u});
+async function shrink(blob,max=1800){const u=URL.createObjectURL(blob);try{const i=await load(u),s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.93)}finally{URL.revokeObjectURL(u)}}
+const toBlob=u=>{const[a,b]=u.split(','),d=atob(b),n=new Uint8Array(d.length);for(let i=0;i<d.length;i++)n[i]=d.charCodeAt(i);return new Blob([n],{type:a.match(/:(.*?);/)[1]})};
+
+/* ---------- 提示詞 ---------- */
+function bagRefs(R,back){
+  bag.photos.forEach((p,i)=>{const r=bag.roles[i]||(i?'detail':'whole');if(r==='back'&&!back)return;
+    R.push([p,{whole:'real product photo of the whole bag',buckle:"close-up of the same bag's front buckle",strap:"close-up of the same bag's shoulder strap, zipper and leather",back:'the back of the same bag',detail:'close-up detail of the same bag'}[r]])})}
+function faces(R,w,full){
+  if(w==='c'){R.push([REF.cp,"the couple together: use it for how they look side by side and their height difference, not for clothes"],[REF.mf,"the man's face, his front reference"],[REF.ff,"the woman's face, her front reference"])}
+  else{const k=w==='m'?['mf','ma','mb']:['ff','fa','fb'],p=w==='m'?'man':'woman';
+    R.push([REF[k[0]],`the ${p}'s face, front reference`]);if(full)R.push([REF[k[1]],`face angles of the same ${p}, only to understand the face from the side; never output a grid`],[REF[k[2]],`full body of the same ${p}, only for body proportions, not for clothes; never output a grid`])}}
+const idText=w=>w==='c'?`The man: ${ID.m}.\nThe woman: ${ID.f}.\nHe is about 15 cm taller. Never blend their features.`:`The ${w==='m'?'man':'woman'}: ${ID[w]}.`;
+const bagText=(worn=true)=>!bag.photos.length&&!bag.en?'There is no bag in this photo.':`The bag is a real product and must match its photos exactly. ${bag.en}\n${worn?"When worn crossbody, the strap is one continuous piece that runs over the outside of the clothes, across the chest and clearly over the top of the opposite shoulder, never vanishing under an arm or inside a jacket. The front of the bag faces the camera, fully visible, not covered by hands, hair or clothes, with a soft contact shadow on the clothes.":"Every item keeps its true real-world size relative to the bag."}`;
+const REAL="It must feel like a real place captured in one single exposure, never like figures cut out and placed on a background. Edges vary: some crisp, some soft or almost lost. The background blurs gradually with distance. The same fine sensor noise, contrast and color cover people, bag and background, with slight color reflections from the surroundings on clothes. Real skin with fine pores and a soft matte finish, evenly healthy, no greasy shine.\nMouths stay small and relaxed; any smile is mostly in the eyes, never stretched, no dark mouth corners. Necks and hands are anatomically natural.\nNo readable text, no logos, no beauty filter, no HDR, no sharpening, no cinematic filter, no fashion-advertisement look.";
+const list=R=>'Reference images in order:\n'+R.map((r,i)=>`Image ${i+1}: ${r[1]}.`).join('\n');
+const lightOf=t=>{const v=$('#light').value;return LIGHT[v!=='auto'?v:t==='o'?'shade':t==='s'?'studio':'window']};
+const wrap=(R,parts)=>({imgs:R.map(r=>r[0]),prompt:[R.length?list(R):'',...parts,$('#extra').value.trim()?`Extra request for this photo: ${$('#extra').value.trim()}`:'','One single photo, not a grid or collage.'].filter(Boolean).join('\n\n')});
+function build(j,anchor){
+  const R=[],w=j.who;
+  if(mode==='swap'){
+    R.push([src.url,'the photo to edit']);if(gar)R.push([gar,'the garment to put on, copy its cut, color and fabric']);faces(R,w,false);bagRefs(R);
+    return wrap(R,[`Edit Image 1. Change only the clothes. New outfit: ${j.out[1]}.${gar?' The garment photo has priority over the text.':''}`,
+    'Keep everything else exactly as in Image 1: the same people, faces, expressions, hair, head and body pose, hands, place, framing, camera angle and light direction. Do not move, resize or redesign the bag.',
+    'The new clothes must belong to the original photo: folds follow the pose, the same light and shadow fall on them, natural soft edges against the background, realistic layering at neck and wrists. The bag strap lies on top of the new clothes, slightly pressing the fabric, with a thin soft shadow under it. No logos, no text on the clothes.',
+    `Identity check.\n${idText(w)}`,bag.photos.length?`Bag check. If the photo shows the bag, it stays this product. ${bag.en}`:''])}
+  if(mode==='still'){bagRefs(R);
+    return wrap(R,[`Create a new still-life photograph of exactly this bag. ${j.pose[1]} Setting: ${j.sce[1]}. ${/^no props/.test(j.out[1])?'No props, only the bag.':`Props: ${j.out[1]}. Props stay small and secondary.`}`,bagText(false),`Light: ${lightOf(j.sce[2])} Enough light on the leather to show its grain and folds, with a real contact shadow under the bag.`,
+    'Camera: 50mm lens, focus on the front buckle, natural depth of field, neutral muted colors, unedited look. No people, no readable text, no logos, no hang tags, no CGI look.'])}
+  if(j.shot&&j.shot[3])j={...j,sce:['',...j.shot[3]]};
+  const seed=mode==='seed',alone=seed&&/no person/.test(j.shot[1]);
+  if(anchor)R.push([anchor,'an earlier photo from the same set. Keep exactly the same outfit, hair, bag and time of day. Do not copy its pose or framing']);
+  if(!alone)faces(R,w,!anchor);bagRefs(R,seed&&/behind/.test(j.shot[1]));
+  const sub=w==='c'?'this couple':w==='m'?'this man':'this woman';
+  return wrap(R,[
+    seed?`Create a completely new photo from a casual personal photo set, ${/selfie/.test(j.shot[1])?'taken with their own phone':'taken by a friend on a phone'}: ${alone?'':`exactly ${sub}, `}${j.shot[1]}. ${w==='c'&&!alone?'Only one of them wears the bag, the man. ':''}Place: ${j.sce[1]}. Slightly imperfect, everyday framing, but the bag is clearly visible and sharp.`
+        :`Create a completely new photograph from scratch: exactly ${sub} in ${j.sce[1]}. ${j.pose[1]}`,
+    alone?'':`Outfit: ${j.out[1]}. Plain, no logos, no other bags, no jewelry.`,
+    bagText(!alone),alone?'':`Identity.\n${idText(w)}`,
+    `Light: ${lightOf(j.sce[2])} Neutral daylight, not golden. Black leather still shows its grain.`,REAL,
+    seed?'Camera: phone main camera, natural colors.':`${FR[$('#frame').value]} ${$('#frame').value==='chest'?'':$('#gaze').value==='cam'?'Looking into the camera, relaxed and warm.':'Not looking into the camera, relaxed, caught mid-moment, as in the pose description.'} Camera: 50mm lens at about f/2.8, focus on the face and the bag.`])}
+
+/* ---------- 工作清單 ---------- */
+const chk=s=>[...document.querySelectorAll(s+' input:checked')].map(i=>+i.value);
+const outsOf=()=>{const L=mode==='still'?PROP:OUT[who()],o=chk('#outs').map(i=>L[i]),t=$('#outOwn').value.trim();if(t)o.unshift([t,t]);return o};
+const scesOf=()=>{const L=mode==='still'?SSCE:SCE,o=chk('#sces').map(i=>L[i]),t=$('#sceOwn').value.trim();if(t)o.unshift([t,t,/室|內|店|家|館|窗|廳/.test(t)?'i':'o']);return o};
+function jobs(){
+  const o=outsOf(),w=who(),n=+$('#num').value;
+  if(mode==='swap'){if(!src)return[];const L=o.length?o:gar?[['照衣服照片','the garment shown in the garment photo, with simple matching pieces']]:[];return L.flatMap(x=>Array.from({length:n},()=>({who:w,out:x,label:`換衣服・${x[0]}`})))}
+  const s=scesOf();if(!o.length||!s.length)return[];
+  if(mode==='seed')return chk('#shots').map((k,i)=>({who:w,out:o[0],sce:s[0],shot:SHOT[k],first:i===0,label:`種草・${SHOT[k][0]}`}));
+  const P=POSE[mode==='still'?'s':w],p=P[+$('#pose').value]||P[0];
+  let g=o.length,h=s.length;while(h)[g,h]=[h,g%h];const lcm=o.length*s.length/g;
+  return Array.from({length:n},(_,i)=>{const x=o[i%o.length],y=s[(i+Math.floor(i/lcm))%s.length];return{who:w,out:x,sce:y,pose:p,label:`${y[0]}・${x[0]}`}})}
+
+/* ---------- 尺寸與費用 ---------- */
+function gptSize(r){const q=$('#qual').value,area=q==='big'?3300000:q==='draft'?800000:1400000,h=Math.sqrt(area/r),f=x=>Math.round(x/16)*16;let W=f(h*r),H=f(h);while(W*H<655360){W+=16;H=f(W/r)}return `${W}x${H}`}
+const ratioN=s=>{const[a,b]=s.split(':');return a/b};
+const near=r=>['1:1','4:5','3:4','2:3','9:16','5:4','4:3','3:2','16:9'].sort((a,b)=>Math.abs(Math.log(ratioN(a)/r))-Math.abs(Math.log(ratioN(b)/r)))[0];
+function est(n){const m=$('#model').value,q=$('#qual').value;if(m.includes('nano-banana'))return q==='big'?.055:.038;if(m.includes('gemini'))return .14;return ({draft:.022,std:.05,big:.07})[q]+n*.012}
+const NT=32;
+
+/* ---------- 呼叫模型 ---------- */
+const TR=[[/invalid.*api key|incorrect api key|API key not valid/i,'金鑰不正確，請到「金鑰設定」重貼一次'],[/verif/i,'OpenAI 要求先完成組織驗證（平台 Settings → Organization）'],[/quota|billing|insufficient/i,'帳戶沒有餘額或額度用完，請先儲值'],[/moderation|safety/i,'被內容審查擋下，換個穿搭或說法再試'],[/rate limit|429/i,'送太快了，等一分鐘再按重試']];
+const nice=e=>{const t=e.message||String(e);for(const[r,z]of TR)if(r.test(t))return z;return /failed to fetch|networkerror/i.test(t)?'連不上，檢查網路後重試':t};
+async function call({prompt,imgs},ratio){
+  const m=$('#model').value;
+  if(!m.startsWith('gemini')){
+    const key=LS.get('sm_key_openai','');if(!key)throw new Error('還沒設定 OpenAI 金鑰');
+    const f=new FormData();f.append('model',m);f.append('prompt',prompt);f.append('size',gptSize(ratio));f.append('quality',$('#qual').value==='draft'?'low':'high');f.append('output_format','png');
+    imgs.forEach((u,i)=>{const b=toBlob(u);f.append('image[]',b,`image${i+1}.${b.type.includes('png')?'png':'jpg'}`)});
+    const r=await fetch('https://api.openai.com/v1/images/edits',{method:'POST',headers:{Authorization:'Bearer '+key},body:f}),j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error((j.error?.code||'')+' '+(j.error?.message||'HTTP '+r.status));
+    const u=j.usage||{},d=u.input_tokens_details||{},c=((d.text_tokens||0)*5+(d.image_tokens||0)*8+(u.output_tokens||0)*30)/1e6;
+    if(!j.data?.[0]?.b64_json)throw new Error('沒有回傳圖片，請重試');
+    return{url:'data:image/png;base64,'+j.data[0].b64_json,cost:c||est(imgs.length)}}
+  const key=LS.get('sm_key','');if(!key)throw new Error('還沒設定 Gemini 金鑰');
+  const parts=[{text:prompt},...imgs.map(u=>({inline_data:{mime_type:u.slice(5,u.indexOf(';')),data:u.split(',')[1]}}))];
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseModalities:['TEXT','IMAGE'],imageConfig:{aspectRatio:near(ratio),imageSize:$('#qual').value==='big'?'2K':'1K'}}})}),j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error?.message||'HTTP '+r.status);
+  const p=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.inlineData||x.inline_data).find(Boolean);
+  if(!p)throw new Error('沒有回傳圖片 '+(j.candidates?.[0]?.finishReason||''));
+  return{url:`data:${p.mimeType||p.mime_type||'image/png'};base64,${p.data}`,cost:est(imgs.length)}}
+
+/* ---------- 作品卡片 ---------- */
+let seq=0;const mk=o=>({id:Date.now()*100+(seq++%100),bagId:$('#bag').value,...o});
+function draw(it){
+  if(!it.el){it.el=document.createElement('article');it.el.className='card';$('#grid').prepend(it.el)}
+  const e=it.el;e.innerHTML='';
+  if(it.url){const i=document.createElement('img');i.src=it.url;i.alt=it.label;i.onclick=()=>openView(it);e.append(i)}
+  else{const d=document.createElement('div');d.className='wait';d.innerHTML=it.state==='run'?'<div><div class="spin"></div>生成中，通常要 1–2 分鐘</div>':it.state==='err'?`<div class="err">${esc(it.err)}</div>`:it.state==='stop'?'已停止，沒有扣費':'排隊中';e.append(d)}
+  const m=document.createElement('div');m.className='meta';m.innerHTML=`${esc(it.label)}${it.cost?`<br>約 NT$${(it.cost*NT).toFixed(1)}`:''}`;
+  const a=document.createElement('div');a.className='act';const b=(t,f,g=1)=>{const x=document.createElement('button');x.textContent=t;if(g)x.className='g';x.onclick=f;a.append(x)};
+  if(it.url){b('檢查扣環',()=>openView(it),0);if(it.who)b('換衣服',()=>useSrc(it));b('下載',()=>dl(it))}
+  if((it.state==='err'||it.state==='stop')&&it.req)b('重試',()=>{it.state='wait';draw(it);run([it])},0);
+  if(it.state!=='run'&&it.state!=='wait')b('刪除',async()=>{if(it.url&&!confirm('刪除這張作品？刪了救不回來。'))return;items=items.filter(x=>x!==it);it.el.remove();await dbDo('readwrite',s=>s.delete(it.id))});
+  m.append(a);e.append(m)}
+const dl=it=>{const a=document.createElement('a');a.href=URL.createObjectURL(toBlob(it.url));a.download=it.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+async function useSrc(it){src={url:it.url};if(it.who)$(`[name=who][value=${it.who}]`).checked=true;setMode('swap');await srcDraw();window.scrollTo({top:0,behavior:'smooth'})}
+async function srcDraw(){if(src){const i=await load(src.url);src.r=i.width/i.height}pic('#srcShow',src&&src.url,()=>{src=null;srcDraw()});sum()}
+function pic(s,u,f){$(s).innerHTML=u?`<figure><img src="${u}" alt=""><button class="x" aria-label="移除">✕</button></figure>`:'';if(u)$(s+' .x').onclick=f}
+
+/* ---------- 執行 ---------- */
+async function run(L){
+  const add=L.filter(x=>!queue.includes(x));queue.push(...add);if(busy)return;
+  busy=true;stop=false;$('#go').disabled=true;$('#stop').disabled=false;
+  const work=async()=>{while(queue.length&&!stop){
+    const k=queue.findIndex(x=>!x.after||x.after.url||['err','stop'].includes(x.after.state));if(k<0){await new Promise(r=>setTimeout(r,400));continue}
+    const it=queue.splice(k,1)[0];it.state='run';draw(it);
+    try{const q=it.after?.url?it.make(it.after.url):it.req,r=await call(q,it.ratio);it.url=r.url;it.cost=r.cost;it.state='ok';it.name=`SANSMARK_${it.label.replace(/[^\p{L}\p{N}]+/gu,'_').slice(0,40)}_${it.id%1e6}.png`;save(it)}
+    catch(e){it.state='err';it.err=nice(e)}draw(it);stat()}};
+  await Promise.all([work(),work()]);
+  queue.splice(0).forEach(it=>{it.state='stop';draw(it)});busy=false;$('#go').disabled=false;$('#stop').disabled=true;stat()}
+const queue=[];
+function stat(){const ok=items.filter(x=>x.url),c=ok.reduce((a,x)=>a+(x.cost||0),0),w=queue.length+items.filter(x=>x.state==='run').length;$('#stat').textContent=`${w?`還有 ${w} 張在跑。`:''}作品 ${ok.length} 張，累計約 NT$${Math.round(c*NT)}。`}
+$('#go').onclick=()=>{
+  const J=jobs();if(!J.length)return;
+  if(!LS.get(isG()?'sm_key':'sm_key_openai',''))return $('#dSet').showModal();
+  if(J.length>6&&!confirm(`這次會生成 ${J.length} 張，確定嗎？`))return;
+  const ratio=mode==='swap'?src.r:ratioN($('#ratio').value);let first=null;
+  const L=J.map(j=>{const it=mk({who:mode==='still'?'':j.who,label:j.label,state:'wait',ratio,req:build(j)});
+    if(mode==='seed'){if(!first)first=it;else{it.after=first;const f=build(j,'@@A');it.make=u=>({prompt:f.prompt,imgs:f.imgs.map(x=>x==='@@A'?u:x)})}}return it});
+  items.push(...L);[...L].reverse().forEach(draw);run(L)};
+$('#stop').onclick=()=>{stop=true;$('#stat').textContent='正在跑的會跑完，其他先停…'};
+$('#dlAll').onclick=()=>items.filter(x=>x.url).forEach((x,i)=>setTimeout(()=>dl(x),i*350));
+$('#clr').onclick=async()=>{if(busy)return alert('還在生成，先等它跑完');if(!items.length||!confirm(`清空 ${items.length} 張作品？沒下載的會救不回來。`))return;items=[];$('#grid').innerHTML='';await dbDo('readwrite',s=>s.clear());stat()};
+
+/* ---------- 放大檢查與局部重修 ---------- */
+let V=null;const cv=$('#cv'),cx=cv.getContext('2d');
+async function openView(it){
+  const i=await load(it.url);V={it,i,z:1,x:i.width/2,y:i.height/2,box:null,fix:false};$('#vTitle').textContent=it.label;$('#fixBox').hidden=true;$('#vFix').textContent='框選局部重修';$('#fixS').textContent='';
+  const b=LIB.find(x=>x.id===it.bagId),k=b?b._:bag,n=Math.max(0,(k.roles||[]).indexOf('buckle'));$('#vRef').src=k.photos[n]||'';$('#vRef').hidden=!k.photos.length;V.ref=k;
+  $('#vCk').innerHTML=(k.checks||[]).map(t=>`<label><input type="checkbox">${esc(t)}</label>`).join('');$('#dView').showModal();paint()}
+function paint(){if(!V)return;const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1;cv.width=w*d;cv.height=h*d;const s=Math.min(w/V.i.width,h/V.i.height)*V.z;V.s=s;cx.setTransform(d,0,0,d,0,0);cx.imageSmoothingQuality='high';cx.drawImage(V.i,w/2-V.x*s,h/2-V.y*s,V.i.width*s,V.i.height*s);
+  if(V.box){const b=V.box;cx.strokeStyle='#fff';cx.lineWidth=2;cx.strokeRect(w/2+(b.x-V.x)*s,h/2+(b.y-V.y)*s,b.w*s,b.w*s)}}
+const zoom=f=>{V.z=Math.min(14,Math.max(1,V.z*f));paint()};
+$('#view').onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2)};$('#zi').onclick=()=>zoom(1.5);$('#zo').onclick=()=>zoom(1/1.5);
+const at=e=>{const r=cv.getBoundingClientRect();return[V.x+(e.clientX-r.left-r.width/2)/V.s,V.y+(e.clientY-r.top-r.height/2)/V.s]};
+let dg=null;$('#view').onpointerdown=e=>{if(e.target!==cv)return;cv.setPointerCapture(e.pointerId);dg=V.fix?{b:at(e)}:{px:e.clientX,py:e.clientY,x:V.x,y:V.y}};
+$('#view').onpointermove=e=>{if(!dg)return;if(dg.b){const[p,q]=at(e),[a,b]=dg.b,w=Math.min(Math.max(Math.abs(p-a),Math.abs(q-b)),V.i.width,V.i.height);V.box={x:Math.max(0,Math.min(V.i.width-w,p<a?a-w:a)),y:Math.max(0,Math.min(V.i.height-w,q<b?b-w:b)),w};$('#fixGo').disabled=w<40}else{V.x=dg.x-(e.clientX-dg.px)/V.s;V.y=dg.y-(e.clientY-dg.py)/V.s}paint()};
+$('#view').onpointerup=$('#view').onpointercancel=()=>dg=null;
+$('#vFix').onclick=()=>{V.fix=!V.fix;$('#fixBox').hidden=!V.fix;$('#vFix').textContent=V.fix?'回到移動畫面':'框選局部重修';$('#view').style.cursor=V.fix?'crosshair':'grab';if(V.fix)$('#fixS').textContent='先放大，再框住要修的地方，四周留一點邊。';else V.box=null;paint()};
+$('#fixGo').onclick=async()=>{
+  const v=V,b={...v.box},k=$('#fixK').value,t=$('#fixT').value.trim(),K=v.ref;if(k==='own'&&!t)return $('#fixT').focus();
+  if(!LS.get(isG()?'sm_key':'sm_key_openai',''))return $('#dSet').showModal();
+  const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(v.i,b.x,b.y,b.w,b.w,0,0,1024,1024);
+  const R=[[c.toDataURL('image/png'),'an enlarged crop of a photo, the image to edit']],want=k==='own'?null:k;
+  K.photos.forEach((p,n)=>{const r=K.roles[n];if(!want||r===want||r==='whole')R.push([p,r===want?`real product photo of the correct ${want}`:'real product photo of the bag'])});
+  const what={buckle:"Redraw only the front buckle so it matches the real buckle photo exactly, at the same position, size and angle as the buckle now in Image 1.",strap:"Correct only where the shoulder strap meets the bag: leather sewn directly to leather, no metal ring, loop or clip, no loose or pointed strap end.",own:t}[k];
+  $('#fixGo').disabled=true;$('#fixS').textContent='重修中，通常要 1–2 分鐘…';
+  try{const r=await call({prompt:`${list(R)}\n\nEdit Image 1. ${what}\n\n${K.en}\n\nKeep the exact same crop, framing, position, scale, perspective, light, color, noise and softness. Everything else, especially near the four edges, stays exactly as it is. One single square photo.`,imgs:R.map(x=>x[0])},1);
+    const n=await load(r.url),o=document.createElement('canvas');o.width=v.i.width;o.height=v.i.height;const q=o.getContext('2d');q.drawImage(v.i,0,0);
+    const w=Math.round(b.w),p=document.createElement('canvas');p.width=p.height=w;const u=p.getContext('2d');u.imageSmoothingQuality='high';u.drawImage(n,0,0,w,w);
+    const e=Math.max(4,Math.round(w*.09));u.globalCompositeOperation='destination-in';for(const h of[0,1]){const G=h?u.createLinearGradient(0,0,0,w):u.createLinearGradient(0,0,w,0);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(e/w,'#000');G.addColorStop(1-e/w,'#000');G.addColorStop(1,'rgba(0,0,0,0)');u.fillStyle=G;u.fillRect(0,0,w,w)}
+    q.drawImage(p,Math.round(b.x),Math.round(b.y));
+    const it=mk({who:v.it.who,bagId:v.it.bagId,label:v.it.label.replace(/（已修）$/,'')+'（已修）',state:'ok',url:o.toDataURL('image/png'),cost:r.cost});it.name=v.it.name.replace(/(_fix)?\.png$/,'_fix.png');items.push(it);draw(it);save(it);stat();
+    if($('#dView').open&&V===v){await openView(it);V.x=b.x+b.w/2;V.y=b.y+b.w/2;V.z=v.z;paint();$('#vTitle').textContent=it.label+'，只換了框起來的地方，原圖還在'}
+  }catch(e){$('#fixS').innerHTML=`<span class="err">${esc(nice(e))}</span>`}$('#fixGo').disabled=false};
+window.addEventListener('resize',()=>$('#dView').open&&paint());
+
+/* ---------- 介面 ---------- */
+const box=(L,on)=>L.map((x,i)=>`<label><input type="checkbox" value="${i}"${on(i)?' checked':''}><span>${esc(x[0])}</span></label>`).join('');
+const mem={};
+function setMode(m){mode=m;$('#num').value=m==='swap'?'1':'2';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));lists();LS.set('st_mode',m)}
+function lists(){
+  const st=mode==='still',sw=mode==='swap',sd=mode==='seed',w=who();
+  $('#mHint').textContent=HINT[mode];const show=(s,v)=>$(s).hidden=!v;
+  show('#fWho',!st);show('#fSrc',sw);show('#fGar',sw);show('#fSce',!sw);show('#fShots',sd);show('#fCam',!sw&&!sd);show('#fLight',!sw);show('#fNum',!sd);show('#fRatio',!sw);
+  document.querySelectorAll('#fCam .row').forEach(x=>x.hidden=st);
+  $('#lOut').textContent=st?'道具（可多選）':sd?'穿搭（選一套，整組共用）':sw?'換成哪幾套（可多選）':'穿搭（可多選，輪流用）';$('#lSce').textContent=sd?'場景（選一個）':'場景（可多選，輪流用）';
+  const ko=mode+(st?'':w),ks=st?'S':'P',mo=mem['o'+ko]||[0],ms=mem['s'+ks]||[0];
+  $('#outs').innerHTML=box(st?PROP:OUT[w],i=>mo.includes(i));$('#sces').innerHTML=box(st?SSCE:SCE,i=>ms.includes(i));
+  if(sd)['#outs','#sces'].forEach(s=>one(s));
+  const P=POSE[st?'s':w];$('#pose').innerHTML=P.map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join('');
+  const k=w==='c'?[['cp','情侶'],['mf','他'],['ff','她']]:w==='m'?[['mf','正面'],['ma','角度'],['mb','全身']]:[['ff','正面'],['fa','角度'],['fb','全身']];
+  $('#refs').innerHTML=k.map(([a,b])=>`<figure><img src="${REF[a]}" alt="${b}"><figcaption>${b}</figcaption></figure>`).join('');sum()}
+function one(s,keep){const c=[...document.querySelectorAll(s+' input')].filter(x=>x.checked);c.forEach(x=>{if(x!==(keep||c[0]))x.checked=false})}
+$('#shots').innerHTML=box(SHOT,i=>i<4);
+$('#tabs').onclick=e=>e.target.dataset.m&&setMode(e.target.dataset.m);
+document.addEventListener('change',e=>{const t=e.target;if(t.name==='who')return lists();
+  if(t.closest('#outs,#sces')){const s=t.closest('#outs')?'#outs':'#sces';if(mode==='seed'&&t.checked)one(s,t);mem[s==='#outs'?'o'+mode+(mode==='still'?'':who()):'s'+(mode==='still'?'S':'P')]=chk(s)}sum()});
+document.addEventListener('input',e=>e.target.matches('textarea,input[type=text]')&&sum());
+function sum(){
+  bag.en=$('#bag').value?bag.en:$('#bagText').value.trim();
+  const J=jobs(),miss=mode==='swap'&&!src?'先放一張要換衣服的照片':!J.length?(mode==='seed'&&!chk('#shots').length?'至少勾一張要拍的':mode==='swap'?'選一套穿搭，或放衣服照片':'穿搭和場景各選一個'):mode==='still'&&!bag.photos.length?'先選包款或放包的照片':'';
+  $('#go').disabled=busy||!!miss;let q=null;if(!miss)try{q=build(J[0])}catch(e){}
+  $('#sum').innerHTML=miss?`<span class="err">${miss}</span>`:`會生成 <b>${J.length}</b> 張，粗估 NT$${Math.ceil(J.length*est(q.imgs.length)*NT)}，實際以帳單為準。`;$('#pv').textContent=q?q.prompt:''}
+$('#srcFile').onchange=async e=>{const f=e.target.files[0];if(f){src={url:await shrink(f,2048)};await srcDraw()}e.target.value=''};
+const garDraw=()=>{pic('#garShow',gar,()=>{gar=null;garDraw()});sum()};
+$('#garFile').onchange=async e=>{const f=e.target.files[0];if(f){gar=await shrink(f);garDraw()}e.target.value=''};
+const bagDraw=()=>{$('#ownBag').hidden=!!$('#bag').value;$('#bagShow').innerHTML=bag.photos.map((p,i)=>`<figure><img src="${p}" alt="包照 ${i+1}"></figure>`).join('');sum()};
+$('#bagFile').onchange=async e=>{bag={photos:await Promise.all([...e.target.files].slice(0,5).map(f=>shrink(f))),roles:['whole','detail','detail','detail','detail'],en:$('#bagText').value,checks:['扣環和五金跟實拍一樣','肩帶完整、接頭正確','大小合理','沒有多出 logo']};bagDraw();e.target.value=''};
+async function pickBag(){const id=$('#bag').value;LS.set('st_bag',id);const b=LIB.find(x=>x.id===id);
+  if(!b){bag={photos:[],roles:[],en:'',checks:[]};return bagDraw()}
+  if(!b._)try{b._={photos:await Promise.all(b.photos.map(async u=>shrink(await(await fetch(u)).blob()))),roles:b.roles||[],en:b.en||`${b.detail||''} Size ${b.size||''} cm.`,checks:b.checks||[]}}catch(e){alert('包的照片載入失敗，請重新整理')}
+  if(b._&&$('#bag').value===id)bag=b._;bagDraw()}
+$('#bag').onchange=pickBag;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('#setBtn').onclick=()=>$('#dSet').showModal();$('#kO').value=LS.get('sm_key_openai','');$('#kG').value=LS.get('sm_key','');
+$('#kSave').onclick=()=>{LS.set('sm_key_openai',$('#kO').value.trim());LS.set('sm_key',$('#kG').value.trim());$('#dSet').close()};
+window.addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
+(async()=>{
+  setMode(HINT[LS.get('st_mode','')]?LS.get('st_mode'):'scene');
+  try{LIB=await(await fetch('bags.json',{cache:'no-cache'})).json()}catch(e){}
+  $('#bag').innerHTML=LIB.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('')+'<option value="">自己上傳包的照片</option>';
+  const l=LS.get('st_bag',null);if(l!==null&&[...$('#bag').options].some(o=>o.value===l))$('#bag').value=l;await pickBag();
+  const old=await dbDo('readonly',s=>s.getAll());(old||[]).sort((a,b)=>a.id-b.id).forEach(o=>{const it={...o,state:'ok'};items.push(it);draw(it)});if(items.length)stat()})();
+</script>
+</body>
+</html>
