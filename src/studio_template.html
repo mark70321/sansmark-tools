@@ -138,13 +138,13 @@ pre{white-space:pre-wrap;font-size:12px;background:#fff;border:1px solid var(--l
   <aside><img id="vRef" alt="實拍照對照"><div class="ck" id="vCk"></div></aside></div></div></dialog>
 
 <script>
-const REF={mf:"data:image/jpeg;base64,__m_front__",ma:"data:image/jpeg;base64,__m_angles__",mb:"data:image/jpeg;base64,__m_body__",ff:"data:image/jpeg;base64,__f_edit__",fa:"data:image/jpeg;base64,__f_face__",fb:"data:image/jpeg;base64,__f_sheet__",cp:"data:image/jpeg;base64,__c_pair__"};
+const REF={mf:"data:image/jpeg;base64,__m_front__",ma:"data:image/jpeg;base64,__m_angles__",mb:"data:image/jpeg;base64,__m_body__",ff:"data:image/jpeg;base64,__f_edit__",fa:"data:image/jpeg;base64,__f_face__",fb:"data:image/jpeg;base64,__f_sheet__"};
 const HINT={scene:'品牌情境圖：指定模特背著包，在一個場景裡。適合貼文主圖和官網。',seed:'一次出一整組像朋友隨手拍的照片：同一個人、同一套衣服、不同角度。適合 IG 輪播和 Threads。鏡子自拍會自動換到玄關，喝咖啡會換到咖啡廳。發文時請用品牌的口吻，不要寫成真實客人的心得。',swap:'只換衣服，臉、姿勢、包和背景都不動。一張好圖可以變出很多套。',still:'只拍包，不出現人。'};
 // [中文, 英文]
 const OUT={
 c:[["他 藏青工裝外套＋灰T｜她 燕麥開襟＋白T","he wears a plain light-grey T-shirt under an open navy chore jacket, dark straight jeans and white sneakers. She wears an oat knit cardigan over a white top and charcoal wide-leg trousers"],
 ["他 炭灰針織＋米白寬褲｜她 米白針織＋炭灰寬褲","he wears a charcoal knit sweater with cream wide trousers and white canvas sneakers. She wears a cream fine-knit top with charcoal wide-leg trousers and black loafers"],
-["他 白牛津＋石灰卡其｜她 淺藍牛津＋燕麥西褲","he wears an oversized white oxford shirt with stone-grey chinos and brown suede loafers. She wears a light blue oxford shirt tucked into high-waisted oat trousers with a slim black belt"],
+["他 白牛津＋石灰卡其｜她 淺藍牛津＋燕麥西褲","he wears an oversized white oxford shirt with stone-grey chinos and brown suede loafers. She wears a light blue oxford shirt tucked into high-waisted oat trousers"],
 ["他 駝色大衣＋黑高領｜她 炭灰大衣＋米白高領","he wears an open camel wool coat over a black turtleneck and charcoal trousers. She wears an open charcoal wool coat over a cream turtleneck and dark straight jeans"],
 ["他 灰帽T＋黑寬褲｜她 短版飛行外套＋淺牛仔","he wears a heather-grey hoodie with loose black trousers and white sneakers. She wears a short oat bomber jacket over a white T-shirt with light-wash wide-leg jeans and white sneakers"],
 ["他 條紋襯衫＋白T｜她 白襯衫＋丹寧長裙","he wears an open blue-and-white striped shirt over a white T-shirt with stone chinos. She wears a relaxed crisp white shirt with a long denim skirt and white sneakers"]],
@@ -158,10 +158,10 @@ m:[["藏青工裝外套＋灰T＋深牛仔","a plain light-grey T-shirt under an
 ["淺藍襯衫外搭白T","an open light blue oxford shirt over a white T-shirt, dark navy chinos, white sneakers"]],
 f:[["燕麥開襟＋白T＋炭灰寬褲","an oat knit cardigan over a white top, charcoal wide-leg trousers, black loafers"],
 ["燕麥風衣＋白T＋炭灰直筒褲","an open oat trench coat over a plain white T-shirt, charcoal straight trousers, black loafers"],
-["柔白皺棉襯衫＋米白中長裙","a lightly crinkled soft-white cotton shirt, sleeves loosely rolled, a cream A-line midi skirt, a slim black belt, black ballet flats"],
+["柔白皺棉襯衫＋米白中長裙","a lightly crinkled soft-white cotton shirt, sleeves loosely rolled, a cream A-line midi skirt, black ballet flats"],
 ["炭灰西裝外套＋白T＋淺牛仔","an oversized charcoal blazer over a white T-shirt, light-wash straight jeans, white sneakers"],
 ["黑高領＋駝色寬褲","a fitted black fine-knit turtleneck, camel wide trousers, black pointed flats"],
-["淺藍牛津＋燕麥西褲","a light blue oxford shirt tucked into high-waisted oat trousers, a slim black belt, black loafers"],
+["淺藍牛津＋燕麥西褲","a light blue oxford shirt tucked into high-waisted oat trousers, black loafers"],
 ["灰針織洋裝＋駝色大衣","a soft grey knit midi dress with an open long camel coat, black ankle boots"],
 ["短版燕麥開襟＋淺色寬褲牛仔","a cropped oat cardigan buttoned up as a top, light-wash wide-leg jeans, white sneakers"],
 ["條紋長袖＋黑直筒褲","a navy-and-cream striped long-sleeve top, straight black trousers, white sneakers"],
@@ -183,7 +183,7 @@ cloud:"Bright, soft overcast daylight, neutral in color, still with gentle shado
 studio:"Soft directional daylight from the front left, one gentle shadow falling to the right."};
 const FR={half:"Framing: from just above the head to just above the knees, slightly off-center.",full:"Framing: full body, head to toe, slightly off-center.",chest:"Framing: from the chin down to mid-thigh, no face shown, the bag large and sharp.",banner:"Framing: wide, calm composition, the subject on the right third, plenty of quiet empty space on the left for text."};
 const ID={m:"exactly the face in his front reference: same face width, jaw, eyes, thick straight brows, nose, lips, natural light-beige skin and thick black swept-back hair. About 28, 185 cm, slender with broad shoulders. Do not beautify, whiten, slim or make him younger",
-f:"exactly the face in her front reference: slim soft oval face, slim cheeks, soft jawline, small mouth, long dark-brown hair, light airy see-through bangs. About 27, 170 cm, naturally slender. Fair skin with a neutral to slightly pink undertone, not yellow. Do not widen, sharpen or beautify her face"};
+f:"exactly the face in her front reference: soft oval face with a natural, moderate forehead height, slim cheeks, soft jawline, small mouth, a tiny mole just below the outer corner of her left eye, long natural black-brown hair with a deep side parting and no bangs, one side falling softly beside the cheek and the other tucked loosely behind the ear, soft natural layers. About 27, 170 cm, naturally slim, an ordinary healthy build. Fair skin with a neutral to slightly pink undertone, not yellow, fine real pores, soft natural pink lips. She looks warm, bright and at ease, never sad or blank. Do not widen, sharpen, smooth or beautify her face"};
 
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -205,7 +205,7 @@ function bagRefs(R,back){
   bag.photos.forEach((p,i)=>{const r=bag.roles[i]||(i?'detail':'whole');if(r==='back'&&!back)return;
     R.push([p,{whole:'real product photo of the whole bag',buckle:"close-up of the same bag's front buckle",strap:"close-up of the same bag's shoulder strap, zipper and leather",back:'the back of the same bag',detail:'close-up detail of the same bag'}[r]])})}
 function faces(R,w,full){
-  if(w==='c'){R.push([REF.cp,"the couple together: use it for how they look side by side and their height difference, not for clothes"],[REF.mf,"the man's face, his front reference"],[REF.ff,"the woman's face, her front reference"])}
+  if(w==='c'){R.push([REF.mf,"the man's face, his front reference"],[REF.mb,"full body of the same man, only for body proportions, not for clothes; never output a grid"],[REF.ff,"the woman's face, her front reference"],[REF.fb,"full body of the same woman, only for body proportions, not for clothes; never output a grid"])}
   else{const k=w==='m'?['mf','ma','mb']:['ff','fa','fb'],p=w==='m'?'man':'woman';
     R.push([REF[k[0]],`the ${p}'s face, front reference`]);if(full)R.push([REF[k[1]],`face angles of the same ${p}, only to understand the face from the side; never output a grid`],[REF[k[2]],`full body of the same ${p}, only for body proportions, not for clothes; never output a grid`])}}
 const idText=w=>w==='c'?`The man: ${ID.m}.\nThe woman: ${ID.f}.\nHe is about 15 cm taller. Never blend their features.`:`The ${w==='m'?'man':'woman'}: ${ID[w]}.`;
@@ -370,7 +370,7 @@ function lists(){
   $('#outs').innerHTML=box(st?PROP:OUT[w],i=>mo.includes(i));$('#sces').innerHTML=box(st?SSCE:SCE,i=>ms.includes(i));
   if(sd)['#outs','#sces'].forEach(s=>one(s));
   const P=POSE[st?'s':w];$('#pose').innerHTML=P.map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join('');
-  const k=w==='c'?[['cp','情侶'],['mf','他'],['ff','她']]:w==='m'?[['mf','正面'],['ma','角度'],['mb','全身']]:[['ff','正面'],['fa','角度'],['fb','全身']];
+  const k=w==='c'?[['mf','他'],['ff','她']]:w==='m'?[['mf','正面'],['ma','角度'],['mb','全身']]:[['ff','正面'],['fa','角度'],['fb','全身']];
   $('#refs').innerHTML=k.map(([a,b])=>`<figure><img src="${REF[a]}" alt="${b}"><figcaption>${b}</figcaption></figure>`).join('');sum()}
 function one(s,keep){const c=[...document.querySelectorAll(s+' input')].filter(x=>x.checked);c.forEach(x=>{if(x!==(keep||c[0]))x.checked=false})}
 $('#shots').innerHTML=box(SHOT,i=>i<4);
