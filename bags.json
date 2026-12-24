@@ -34,12 +34,12 @@
   ],
   "wear": {
    "left": {
-    "front": "The strap goes over the wearer's left shoulder (the right side of the picture when they face the camera) and the bag hangs at their right hip (the left side of the picture). The strap across the chest is the plain half: smooth leather with no studs, no holes and no keeper loop. It runs down to the right end of the bag as seen from the front and is sewn there to the center of the end panel, at full width. The adjustable half with the studs is behind the back and is not visible from the front.",
-    "back": "The strap goes over the wearer's left shoulder and the bag hangs at their right hip. Seen from behind, the strap across the back is the adjustable half and shows the two studs, the holes and the leather keeper loop."
+    "front": "The strap goes over the wearer's left shoulder (the right side of the picture when they face the camera) and the bag sits at their right side (the left side of the picture). The strap across the chest is the plain half: smooth leather with no studs, no holes and no keeper loop. It runs down to the right end of the bag as seen from the front and is sewn there to the center of the end panel, at full width. The adjustable half with the studs is behind the back and is not visible from the front.",
+    "back": "The strap goes over the wearer's left shoulder and the bag sits at their right side. Seen from behind, the strap across the back is the adjustable half and shows the two studs, the holes and the leather keeper loop."
    },
    "right": {
-    "front": "The strap goes over the wearer's right shoulder (the left side of the picture when they face the camera) and the bag hangs at their left hip (the right side of the picture). The strap across the chest is the adjustable half: it shows the two studs, the holes and the leather keeper loop. It runs down to the left end of the bag as seen from the front and is sewn there to the center of the end panel, at full width. The plain half is behind the back.",
-    "back": "The strap goes over the wearer's right shoulder and the bag hangs at their left hip. Seen from behind, the strap across the back is the plain half: no studs, no holes and no keeper loop."
+    "front": "The strap goes over the wearer's right shoulder (the left side of the picture when they face the camera) and the bag sits at their left side (the right side of the picture). The strap across the chest is the adjustable half: it shows the two studs, the holes and the leather keeper loop. It runs down to the left end of the bag as seen from the front and is sewn there to the center of the end panel, at full width. The plain half is behind the back.",
+    "back": "The strap goes over the wearer's right shoulder and the bag sits at their left side. Seen from behind, the strap across the back is the plain half: no studs, no holes and no keeper loop."
    }
   }
  }
