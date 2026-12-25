@@ -15,7 +15,7 @@
 ### 上新款要準備
 1. 實拍照：第 1 張正面全身，其他是細節特寫（五金一定要有）
 2. 尺寸：長 × 高 × 寬（公分）
-3. 包款庫欄位：`roles` 標明每張照片是 whole／buckle／strapPlain（肩帶素面端）／strapAdjust（肩帶調節端）／back／worn（真人斜背，只看肩帶走向），`wear` 寫跨左肩、右肩時胸前看得到什麼，`still` 寫商品靜物時肩帶要注意的事，`scale` 寫背在身上時包跟人的大小比例，`check2` 是雙人照最後的大小和扣環檢查；`roles` 的 sizeM／sizeF／sizeC 是雙人照用的「背在身上的正確大小」參考圖，`en` 是英文規格，`checks` 是驗收清單
+3. 包款庫欄位：`roles` 標明每張照片是 whole／buckle／strapPlain（肩帶素面端）／strapAdjust（肩帶調節端）／back／worn（真人斜背，只看肩帶走向），`wear` 寫跨左肩、右肩時胸前看得到什麼，`still` 寫商品靜物時肩帶要注意的事，`scale` 寫背在身上時包跟人的大小比例，`roles` 的 sizeM／sizeF／sizeC 是雙人照用的「背在身上的正確大小」參考圖，`en` 是英文規格，`checks` 是驗收清單
 4. 規格：皮種、顏色、開口方式、口袋、肩帶、五金樣式與顏色
 
 交給 Claude 加進包款庫後，重新整理網頁就能選到。
