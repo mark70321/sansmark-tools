@@ -205,12 +205,15 @@ async function shrink(blob,max=1800){const u=URL.createObjectURL(blob);try{const
 const toBlob=u=>{const[a,b]=u.split(','),d=atob(b),n=new Uint8Array(d.length);for(let i=0;i<d.length;i++)n[i]=d.charCodeAt(i);return new Blob([n],{type:a.match(/:(.*?);/)[1]})};
 
 /* ---------- 提示詞 ---------- */
-const ROLE={whole:'real product photo of the whole bag. The overall shape, fullness and proportions of the bag come from this photo; the other bag photos are close-ups for details only',buckle:"close-up of the same bag's front buckle",strap:"close-up of the same bag's shoulder strap, zipper and leather",strapPlain:"the right end of the same bag, seen from the front: the plain half of the strap and how it is sewn to the end panel. Taken very close: details only, not proportions",strapAdjust:"the left end of the same bag, seen from the front: the adjustable half of the strap with two studs, holes and keeper loop. Taken very close: details only, not proportions",worn:"the plain strap crossing the chest, only to show its path and how it joins the end panel. Taken very close, so the strap looks too wide: do not copy its width, the camera angle, the clothes or the person",back:'the back of the same bag',detail:'close-up detail of the same bag'};
+const SZ=x=>`the correct size of this bag on ${x}, with the correct strap. Copy only how big the bag is compared with the body, where it sits and how the strap runs; do not copy the clothes, pose, light or background`;
+const ROLE={whole:'real product photo of the whole bag. The overall shape, fullness and proportions of the bag come from this photo; the other bag photos are close-ups for details only',buckle:"close-up of the same bag's front buckle",strap:"close-up of the same bag's shoulder strap, zipper and leather",strapPlain:"the right end of the same bag, seen from the front: the plain half of the strap and how it is sewn to the end panel. Taken very close: details only, not proportions",strapAdjust:"the left end of the same bag, seen from the front: the adjustable half of the strap with two studs, holes and keeper loop. Taken very close: details only, not proportions",worn:"the plain strap crossing the chest, only to show its path and how it joins the end panel. Taken very close, so the strap looks too wide: do not copy its width, the camera angle, the clothes or the person",sizeM:SZ('him'),sizeF:SZ('her'),sizeC:SZ('him and on her'),back:'the back of the same bag',detail:'close-up detail of the same bag'};
 /* 這張圖怎麼背：cross 斜背、from 從正面或背面看。決定要送哪一張肩帶照片 */
 const wearOf=(t,seed)=>{const cross=!/on one shoulder|\bsits\b|sitting|no person/.test(t)&&(seed||/crossbody|shoulder strap/.test(t));return{cross,from:/behind/.test(t)?'back':'front',side:$('#side').value}};
-const strapRole=v=>!v.cross?['strapPlain','strapAdjust']:(v.side==='left')===(v.from==='front')?[v.from==='front'?'worn':'strapPlain']:['strapAdjust'];
+/* 雙人照：人小、包也小，單靠文字尺寸會畫小，所以改送「背在身上的正確大小」參考圖 */
+const sizeRole=t=>/^Each/.test(t)?'sizeC':/She wears the bag/.test(t)?'sizeF':'sizeM';
+const strapRole=(v,pair)=>pair&&bag.roles.includes('sizeC')&&v.cross&&v.side==='left'&&v.from==='front'?[sizeRole(pair)]:!v.cross?['strapPlain','strapAdjust']:(v.side==='left')===(v.from==='front')?[v.from==='front'?'worn':'strapPlain']:['strapAdjust'];
 function bagRefs(R,{back=false,straps=['strapPlain','strapAdjust']}={}){
-  bag.photos.forEach((p,i)=>{const r=bag.roles[i]||(i?'detail':'whole');if(r==='back'&&!back||/^strap.|^worn/.test(r)&&!straps.includes(r))return;
+  bag.photos.forEach((p,i)=>{const r=bag.roles[i]||(i?'detail':'whole');if(r==='back'&&!back||/^strap.|^worn|^size/.test(r)&&!straps.includes(r))return;
     R.push([p,ROLE[r]||ROLE.detail])})}
 function faces(R,w,full){
   if(w==='c'){R.push([REF.mf,"the man's face, his front reference"],[REF.mb,"full body of the same man, only for body proportions, not for clothes; never output a grid"],[REF.ff,"the woman's face, her front reference"],[REF.fb,"full body of the same woman, only for body proportions, not for clothes; never output a grid"])}
@@ -238,7 +241,7 @@ function build(j,anchor){
   if(j.shot&&j.shot[3])j={...j,sce:['',...j.shot[3]]};
   const seed=mode==='seed',alone=seed&&/no person/.test(j.shot[1]);
   if(anchor)R.push([anchor,'an earlier photo from the same set. Keep exactly the same outfit, hair, bag and time of day. Do not copy its pose or framing']);
-  if(!alone)faces(R,w,!anchor);const v=wearOf(seed?j.shot[1]:j.pose[1],seed);bagRefs(R,{back:v.from==='back',straps:strapRole(v)});
+  if(!alone)faces(R,w,!anchor);const v=wearOf(seed?j.shot[1]:j.pose[1],seed);bagRefs(R,{back:v.from==='back',straps:strapRole(v,w==='c'?(seed?'seed':j.pose[1]):'')});
   const sub=w==='c'?'this couple':w==='m'?'this man':'this woman';
   return wrap(R,[
     seed?`Create a completely new photo from a casual personal photo set, ${/selfie/.test(j.shot[1])?'taken with their own phone':'taken by a friend on a phone'}: ${alone?'':`exactly ${sub}, `}${j.shot[1]}. ${w==='c'&&!alone?'Only one of them wears the bag, the man. ':''}Place: ${j.sce[1]}. Slightly imperfect, everyday framing, but the bag is clearly visible and sharp.`
@@ -246,7 +249,7 @@ function build(j,anchor){
     alone?'':`Outfit: ${j.out[1]}. Plain, no logos, no other bags, no jewelry.`,
     bagText(!alone,v),alone?'':`Identity.\n${idText(w)}`,
     `Light: ${lightOf(j.sce[2])} Neutral daylight, not golden. Black leather still shows its grain.`,REAL,
-    seed?'Camera: phone main camera, natural colors.':`${FR[$('#frame').value]} ${$('#frame').value==='chest'?'':$('#gaze').value==='cam'?'Looking into the camera, relaxed and warm.':'Not looking into the camera, relaxed, caught mid-moment, as in the pose description.'} Camera: 50mm lens at about f/2.8, focus on the face and the bag.`])}
+    seed?'Camera: phone main camera, natural colors.':`${FR[$('#frame').value]} ${$('#frame').value==='chest'?'':$('#gaze').value==='cam'?'Looking into the camera, relaxed and warm.':'Not looking into the camera, relaxed, caught mid-moment, as in the pose description.'} Camera: 50mm lens at about f/2.8, focus on the face and the bag.`,w==='c'&&v.cross&&v.from==='front'&&bag.check2?bag.check2:''])}
 
 /* ---------- 工作清單 ---------- */
 const chk=s=>[...document.querySelectorAll(s+' input:checked')].map(i=>+i.value);
@@ -353,7 +356,7 @@ $('#fixGo').onclick=async()=>{
   if(!LS.get(isG()?'sm_key':'sm_key_openai',''))return $('#dSet').showModal();
   const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(v.i,b.x,b.y,b.w,b.w,0,0,1024,1024);
   const R=[[c.toDataURL('image/png'),'an enlarged crop of a photo, the image to edit']],want=k==='own'?null:k;
-  K.photos.forEach((p,n)=>{const r=K.roles[n]||'detail',hit=want&&r.startsWith(want);if(hit||r==='whole'||!want&&r!=='worn'&&r!=='back')R.push([p,hit&&r===want?`real product photo of the correct ${want}`:ROLE[r]||ROLE.detail])});
+  K.photos.forEach((p,n)=>{const r=K.roles[n]||'detail',hit=want&&r.startsWith(want);if(hit||r==='whole'||!want&&!/^(worn|back|size)/.test(r))R.push([p,hit&&r===want?`real product photo of the correct ${want}`:ROLE[r]||ROLE.detail])});
   const what={buckle:"Redraw only the front buckle so it matches the real buckle photo exactly, at the same position, size and angle as the buckle now in Image 1.",strap:"Correct only where the shoulder strap meets the bag: the strap keeps its full width and is sewn flat onto the center of the bag's end panel, leather to leather, no metal ring, loop or clip, no loose or pointed strap end.",own:t}[k];
   $('#fixGo').disabled=true;$('#fixS').textContent='重修中，通常要 1–2 分鐘…';
   try{const r=await call({prompt:`${list(R)}\n\nEdit Image 1. ${what}\n\n${K.en}\n\nKeep the exact same crop, framing, position, scale, perspective, light, color, noise and softness. Everything else, especially near the four edges, stays exactly as it is. One single square photo.`,imgs:R.map(x=>x[0])},1);
@@ -400,7 +403,7 @@ const bagDraw=()=>{$('#ownBag').hidden=!!$('#bag').value;$('#bagShow').innerHTML
 $('#bagFile').onchange=async e=>{bag={photos:await Promise.all([...e.target.files].slice(0,5).map(f=>shrink(f))),roles:['whole','detail','detail','detail','detail'],en:$('#bagText').value,checks:['扣環和五金跟實拍一樣','肩帶完整、接頭正確','大小合理','沒有多出 logo']};bagDraw();e.target.value=''};
 async function pickBag(){const id=$('#bag').value;LS.set('st_bag',id);const b=LIB.find(x=>x.id===id);
   if(!b){bag={photos:[],roles:[],en:'',checks:[]};return bagDraw()}
-  if(!b._)try{b._={photos:await Promise.all(b.photos.map(async u=>shrink(await(await fetch(u)).blob()))),roles:b.roles||[],en:b.en||`${b.detail||''} Size ${b.size||''} cm.`,checks:b.checks||[],wear:b.wear,still:b.still,scale:b.scale,size:b.size}}catch(e){alert('包的照片載入失敗，請重新整理')}
+  if(!b._)try{b._={photos:await Promise.all(b.photos.map(async u=>shrink(await(await fetch(u)).blob()))),roles:b.roles||[],en:b.en||`${b.detail||''} Size ${b.size||''} cm.`,checks:b.checks||[],wear:b.wear,still:b.still,scale:b.scale,size:b.size,check2:b.check2}}catch(e){alert('包的照片載入失敗，請重新整理')}
   if(b._&&$('#bag').value===id)bag=b._;bagDraw()}
 $('#bag').onchange=pickBag;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());

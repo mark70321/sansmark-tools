@@ -9,7 +9,10 @@
    "bags/no01/strap_plain.jpg",
    "bags/no01/strap_adjust.jpg",
    "bags/no01/back.jpg",
-   "bags/no01/worn.jpg"
+   "bags/no01/worn.jpg",
+   "bags/no01/size_m.jpg",
+   "bags/no01/size_f.jpg",
+   "bags/no01/size_c.jpg"
   ],
   "detail": "黑色頭層牛皮，皮質柔軟、會自然垮下，約長 36 × 高 17 × 寬 13 公分。\n包型是軟的長方形旅行袋（duffle）縮小版，不是硬挺的正圓筒：兩端是圓角的長方形，底部偏平，邊角圓潤，皮面有自然的皺褶和垮度。\n頂部一條銀色金屬拉鍊。背面有一個貼袋，拉鍊是橫的。\n從正面看，左側片有一條橫皮帶，右側片是開口插袋。\n一條黑色皮革長肩帶，整條等寬，兩端直接車在左右側片的正中間，有方框加 X 的車線，沒有任何金屬環或旋轉鉤，也沒有多出來的帶尾。\n調節段只在從正面看的左端：雙層皮、兩顆圓頭小金屬釘、一排調節孔和一個皮環。右端那一段是素面，沒有釘也沒有孔。\n正面有一條黑色皮帶從上往下包住包身，用磁吸快拆扣扣住：外框霧黑、有切角，中間板是微亮的深槍灰，靠近底部有一個立體小三角形，尖端朝上（是形狀，不是字母），下方垂著一小段黑色編織繩和黑色橡膠拉片。扣環下面皮帶繼續接到包底，末端是有車線的方形皮片。\n沒有提把。扣環絕對不要畫成金色、古銅色、傳統針扣或一般塑膠插扣，也不要把包畫成正圓柱。\n整個包沒有任何 logo、文字或吊牌。",
   "roles": [
@@ -18,7 +21,10 @@
    "strapPlain",
    "strapAdjust",
    "back",
-   "worn"
+   "worn",
+   "sizeM",
+   "sizeF",
+   "sizeC"
   ],
   "en": "Small, soft black cowhide duffle bag, 36 cm wide, 17 cm high, 13 cm deep: a long, low shape, slightly more than twice as wide as it is high. Soft and slightly slouchy, rounded rectangular body with a flat-ish bottom and natural folds, never a rigid cylinder, never boxy, smaller than a travel duffle but never a mini bag. One silver metal zipper along the top. On the back only, a flat patch pocket with a horizontal zipper. Seen from the front, the left end panel has one horizontal leather band across it and the right end panel has an open slip pocket.\nShoulder strap: one long, flat, fairly slim black leather strap, only about one tenth as wide as the bag is long, never wider than the leather strap on the front of the bag, and the same width from end to end. Each end is sewn flat onto the center of the bag's end panel, leather to leather, with a stitched box with an X inside, never attached to the back, the front or the top zipper, with no metal rings, loops or clips and no loose or pointed strap end. Only the half of the strap that joins the left end of the bag (seen from the front) is adjustable: a double layer of leather with exactly two small round metal studs, a row of small holes and one leather keeper loop. The half that joins the right end is completely plain, with no studs and no holes.\nFront closure: one black leather strap comes over the top and down the front to an angular quick-release buckle, then continues below the buckle to the bottom edge of the bag, ending in a stitched square leather tab. The buckle has a matte black faceted metal frame and a smooth, slightly glossy dark gunmetal center plate. Near the bottom edge of the plate is one very small solid raised triangle, like a tiny pyramid in a shallow recess, its tip pointing up (no outline triangle, letters, lines or emblem). A short black braided cord ending in a small black rubber tab hangs from the buckle. Never gold, brass, silver or a classic belt buckle, never a generic plastic side-release clip. No top handles, logo, letters, hang tags or extra hardware.",
   "checks": [
@@ -44,6 +50,7 @@
    }
   },
   "still": "The shoulder strap is one complete, unbroken loop: both ends are sewn to the bag's end panels, and nothing is cut, split, unfastened or hanging loose. The whole strap has only two small round studs, close together in the adjustable half near the bag's left end as seen from the front; never a third stud, and none on the plain half or at the joints.",
-  "scale": "For reference, the man is 185 cm and the woman is 170 cm: the bag's width is roughly the length of an adult forearm from elbow to fingertips, and its height is about the length of a hand. Seen from the front, the bag is about one and a half times as wide as the wearer's head is tall (top of head to chin) and wider than the wearer's waist. It is a medium crossbody bag: never draw it as large as a travel duffel or gym bag, and never as small as a mini bag. Never shrink it to fit the pose, the framing or the clothes."
+  "scale": "For reference, the man is 185 cm and the woman is 170 cm: the bag's width is roughly the length of an adult forearm from elbow to fingertips, and its height is about the length of a hand. Seen from the front, the bag is about one and a half times as wide as the wearer's head is tall (top of head to chin) and wider than the wearer's waist. It is a medium crossbody bag: never draw it as large as a travel duffel or gym bag, and never as small as a mini bag. Never shrink it to fit the pose, the framing or the clothes.",
+  "check2": "Final check, for every bag in the picture. Size: the bag is as wide as the whole front of the wearer's body at the waist, from one arm to the other, and hides part of the near forearm or sleeve; if there is a wide strip of clothes free on both sides of the bag, it is too small. Buckle: a one-piece angular metal frame with a smooth rectangular center plate and one tiny solid triangle near the bottom of the plate, exactly as in the buckle close-up, even though it is small in the picture; never a plastic side-release clip with two prongs."
  }
 ]
